@@ -144,17 +144,22 @@ COL_MUTED <- "#5A6A76"
 PAL_ENV <- c("#E7F1EA", "#8FBF9A", "#2F6B45")
 PAL_RES <- c("#E4EEF5", "#7FA8C4", "#2F5F7A")
 
-# Vertical density kept; data-column pitch matched to row height (visual).
-# Squares via geom_point(shape=22).
-# CLASS_W_SEED is only used to keep data-column COL_GAP unchanged.
-CLASS_W_SEED <- 1.95
-NAME_GAP <- 0.06
+# Squares via geom_point(shape = 22). Sizes are millimetres.
 SQ_PT <- 2.45
 COUNT_PT <- 1.05
+CLASS_LABEL_MM <- 1.35
+NAME_MM <- 1.65
+HEADER_MM <- 1.55
 
-# Expected panel size when two panels share fig_w × fig_h (see ggsave below)
-PANEL_W_IN <- 6.5
-PANEL_H_IN <- 9.0
+# Figure 3 is a Nature double column. Each drug panel is half of that,
+# minus the horizontal margins applied in fig03.R.
+FIG_W_CM <- 18.3
+FIG_W_IN <- FIG_W_CM / 2.54
+MARGIN_L_PT <- 3
+MARGIN_R_PT <- 3
+PANEL_W_IN <- FIG_W_IN / 2 - (MARGIN_L_PT + MARGIN_R_PT) / 72
+# Centre-to-centre row spacing. Keeps the 1.65 mm names from colliding.
+ROW_IN <- 0.098
 
 # ---- log colour helpers -----------------------------------------------------
 
@@ -196,6 +201,22 @@ cell_fill <- function(n, scale_id) {
     pal <- if (startsWith(scale_id[[i]], "env")) PAL_ENV else PAL_RES
     log_colour(n[[i]], lim[[1]], lim[[2]], pal)
   }, character(1))
+}
+
+# Width of a Helvetica string in inches at a ggplot text size (mm).
+text_width_in <- function(labels, size_mm, face = "plain") {
+  size_pt <- size_mm * 72 / 25.4
+  vapply(labels, function(label) {
+    grob <- grid::textGrob(
+      label,
+      gp = grid::gpar(
+        fontsize = size_pt,
+        fontfamily = "Helvetica",
+        fontface = face
+      )
+    )
+    grid::convertWidth(grid::grobWidth(grob), "in", valueOnly = TRUE)
+  }, numeric(1), USE.NAMES = FALSE)
 }
 
 # ---- panel builder ----------------------------------------------------------
@@ -253,31 +274,28 @@ make_panel <- function(abx_in, class_levels_panel, y_scale_n, shared_abx) {
       label_col = if_else(luma(fill_col) < 0.55, "white", COL_INK)
     )
 
-  # Names right-aligned flush against the class column (no dead gap).
-  name_span <- max(nchar(abx$antibiotic)) * 0.088
-  X_CLASS_L <- name_span + NAME_GAP
+  # x is in inches. The composite draws each panel PANEL_W_IN wide,
+  # so one x unit is one inch. The class bar is the longest horizontal
+  # label plus padding; the first square starts clear of that bar.
+  X_CLASS_L <- NAME_IN + NAME_GAP_IN
+  X_CLASS_R <- X_CLASS_L + CLASS_IN
 
-  header_band <- 8.5
-  y_range <- y_scale_n + header_band + 0.5
+  header_band <- HEADER_IN / ROW_IN
   n_cols <- length(col_levels)
+  half_sq <- (SQ_PT / 25.4) / 2
+  group_gap <- 0.04
+  right_pad <- 0.02
+  x0 <- X_CLASS_R + SQ_GAP_IN + half_sq
+  span <- PANEL_W_IN - right_pad - half_sq - x0
+  col_gap <- (span - group_gap) / (n_cols - 1L)
+  if (col_gap < SQ_PT / 25.4) {
+    stop("Count squares would overlap. Widen the panel or shrink SQ_PT.")
+  }
 
-  # Keep data-column COL_GAP exactly as when squares looked right (seed class width).
-  x_fixed <- name_span + NAME_GAP + CLASS_W_SEED + 0.20 + 0.25 + 0.40
-  gap_frac <- n_cols * PANEL_H_IN / (y_range * PANEL_W_IN)
-  COL_GAP <- (x_fixed * PANEL_H_IN / (y_range * PANEL_W_IN)) / (1 - gap_frac)
-  COL_GAP <- max(COL_GAP, 0.08)
-
-  # Size class column to fit "Diaminopyrimidines" only — do not change COL_GAP.
-  x_rest <- name_span + NAME_GAP + 0.20 + n_cols * COL_GAP + 0.25 * COL_GAP + 0.40
-  need_in <- nchar("Diaminopyrimidines") * 0.048 + 0.10
-  CLASS_W <- need_in * x_rest / (PANEL_W_IN - need_in)
-  X_CLASS_R <- X_CLASS_L + CLASS_W
-
-  x_offsets <- (seq_along(col_levels) - 1L) * COL_GAP
+  x_offsets <- (seq_along(col_levels) - 1L) * col_gap
   x_offsets[seq(n_env_cols + 1L, length(col_levels))] <-
-    x_offsets[seq(n_env_cols + 1L, length(col_levels))] + 0.25 * COL_GAP
+    x_offsets[seq(n_env_cols + 1L, length(col_levels))] + group_gap
 
-  x0 <- X_CLASS_R + 0.20
   col_x <- tibble(
     col_id = factor(col_levels, levels = col_levels),
     col_lab = col_labs,
@@ -338,7 +356,7 @@ make_panel <- function(abx_in, class_levels_panel, y_scale_n, shared_abx) {
     geom_text(
       data = abx,
       aes(
-        x = X_CLASS_L - NAME_GAP,
+        x = X_CLASS_L - NAME_GAP_IN,
         y = y,
         label = antibiotic,
         fontface = if_else(is_shared, "bold", "plain")
@@ -374,8 +392,8 @@ make_panel <- function(abx_in, class_levels_panel, y_scale_n, shared_abx) {
     ) +
     scale_fill_manual(values = CLASS_COLS, guide = "none", drop = FALSE) +
     coord_cartesian(
-      xlim = c(0, max(col_x$x) + 0.45),
-      ylim = c(0.02, y_top),
+      xlim = c(0, PANEL_W_IN),
+      ylim = c(y_bottom, y_top),
       expand = FALSE,
       clip = "off"
     ) +
@@ -400,10 +418,30 @@ n_left <- sum(abx_all$antibiotic_class %in% classes_left)
 n_right <- sum(abx_all$antibiotic_class %in% classes_right)
 y_scale_n <- n_left # shared row scale (left is taller)
 
+# Open a cairo device so string widths use the same Helvetica as the PDF.
+grDevices::cairo_pdf(tempfile(fileext = ".pdf"), width = 4, height = 2, family = "Helvetica")
+bold_names <- abx_all$antibiotic[abx_all$in_env & abx_all$in_res]
+plain_names <- abx_all$antibiotic[!(abx_all$in_env & abx_all$in_res)]
+NAME_IN <- max(c(
+  text_width_in(bold_names, NAME_MM, "bold"),
+  text_width_in(plain_names, NAME_MM, "plain")
+))
+# Inches of clear space so labels do not touch the class bar or the squares.
+NAME_GAP_IN <- 0.04
+BAR_PAD_IN <- 0.045
+SQ_GAP_IN <- 0.035
+CLASS_IN <- text_width_in("Diaminopyrimidines", CLASS_LABEL_MM, "bold") + 2 * BAR_PAD_IN
+HEADER_IN <- max(text_width_in(col_labs, HEADER_MM, "plain")) + 0.05
+grDevices::dev.off()
+
+# y = 1 is the last drug row. 0.40 leaves the class box (which extends 0.45 below the row) inside the panel.
+y_bottom <- 0.40
+PANEL_H_IN <- (y_scale_n + HEADER_IN / ROW_IN - y_bottom) * ROW_IN
+
 panel_left <- make_panel(abx_all, classes_left, y_scale_n, shared_abx) +
-  theme(plot.margin = margin(4, 0, 2, 4))
+  theme(plot.margin = margin(2, MARGIN_R_PT, 2, MARGIN_L_PT))
 panel_right <- make_panel(abx_all, classes_right, y_scale_n, shared_abx) +
-  theme(plot.margin = margin(4, 4, 2, 0))
+  theme(plot.margin = margin(2, MARGIN_R_PT, 2, MARGIN_L_PT))
 
 fig_s <- panel_left | panel_right
 
@@ -414,9 +452,8 @@ fig_s
 out_pdf <- file.path(out_dir, "fig03a_antibiotic_coverage.pdf")
 out_png <- file.path(out_dir, "fig03a_antibiotic_coverage.png")
 
-# Two-panel layout; vertical density kept
-fig_w <- 13.5
-fig_h <- PANEL_H_IN
+fig_w <- FIG_W_IN
+fig_h <- PANEL_H_IN + (2 + 2) / 72
 ggsave(out_pdf, fig_s, width = fig_w, height = fig_h, units = "in", bg = "white")
 ggsave(out_png, fig_s, width = fig_w, height = fig_h, units = "in", dpi = 300, bg = "white")
 

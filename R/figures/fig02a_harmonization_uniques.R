@@ -174,86 +174,210 @@ panel_data <- tibble(
   mutate(pt_size = 5 + 22 * (n / max(n))) %>%
   ungroup()
 
-header_labs <- tibble(
-  col = factor(as.character(1:7), levels = as.character(1:7)),
-  label = c(
-    "antibiotic", "matrix", "concentration_unit", "province",
-    "antibiotic", "province", "province"
-  )
-)
+# x and y are inches. fig02.R draws this panel panel_w inches wide,
+# so a count stays inside its circle instead of scaling apart from the type.
+pt_to_mm <- function(pt) pt * 25.4 / 72
 
+text_size <- function(labels, pt, face = "plain") {
+  size_pt <- pt
+  vapply(labels, function(label) {
+    grob <- grid::textGrob(
+      label,
+      gp = grid::gpar(
+        fontsize = size_pt,
+        fontfamily = "Helvetica",
+        fontface = face,
+        lineheight = 0.95
+      )
+    )
+    c(
+      w = grid::convertWidth(grid::grobWidth(grob), "in", valueOnly = TRUE),
+      h = grid::convertHeight(grid::grobHeight(grob), "in", valueOnly = TRUE)
+    )
+  }, numeric(2), USE.NAMES = TRUE)
+}
+
+TAG_PT <- 8
+TITLE_PT <- 7
+HEADER_PT <- 7
+NUM_PT <- 7
+STAGE_PT <- 7
+DOMAIN_PT <- 7
+
+panel_w <- 18.3 / 2.54
+
+grDevices::cairo_pdf(tempfile(fileext = ".pdf"), width = 5, height = 2, family = "Helvetica")
+
+stage_size <- text_size(c("Before", "After"), STAGE_PT, "bold")
+stage_w <- max(stage_size["w", ])
+
+left <- 0.05 + stage_w + 0.10
+right_pad <- 0.05
+pitch <- (panel_w - left - right_pad) / 7
+x_cols <- left + (seq_len(7) - 0.5) * pitch
+
+header_txt <- c(
+  "antibiotic", "matrix", "concentration_unit", "province",
+  "antibiotic", "province", "province"
+)
+header_w <- text_size(header_txt, HEADER_PT, "bold")["w", ]
+header_txt <- ifelse(
+  header_w > pitch - 0.06,
+  gsub("_", "\n", header_txt, fixed = TRUE),
+  header_txt
+)
+header_size <- text_size(header_txt, HEADER_PT, "bold")
+
+# Diameter follows the share of the larger count in that column.
+# Cap it so neighbouring circles stay apart, and floor it so the
+# number sits inside the stroke.
+d_max <- pitch - 0.08
+d_min <- 0.24
+panel_data <- panel_data %>%
+  group_by(col) %>%
+  mutate(d_in = d_min + (d_max - d_min) * (n / max(n))) %>%
+  ungroup()
+num_size <- text_size(comma(panel_data$n), NUM_PT, "bold")
+panel_data <- panel_data %>%
+  mutate(
+    num_w = num_size["w", ],
+    num_h = num_size["h", ],
+    d_in = pmax(d_in, num_w + 0.07, num_h + 0.06)
+  )
+
+if (any(panel_data$d_in > pitch - 0.04)) {
+  stop("A count is wider than its column. Reduce NUM_PT.")
+}
+
+r_before <- panel_data$d_in[panel_data$stage == "Before"] / 2
+r_after <- panel_data$d_in[panel_data$stage == "After"] / 2
+for (i in seq_len(6)) {
+  if (x_cols[i + 1] - x_cols[i] < r_before[i] + r_before[i + 1] + 0.03) {
+    stop("Before circles in neighbouring columns would touch.")
+  }
+  if (x_cols[i + 1] - x_cols[i] < r_after[i] + r_after[i + 1] + 0.03) {
+    stop("After circles in neighbouring columns would touch.")
+  }
+}
+
+domain_size <- text_size(
+  c("Environmental", "CARSS", "Yearbook"), DOMAIN_PT, "bold"
+)
+header_h <- max(header_size["h", ])
+
+y_domain <- 0.08
+y_after <- y_domain + max(domain_size["h", ]) + 0.14 + max(r_after)
+y_before <- y_after + max(r_after) + 0.10 + max(r_before)
+y_header <- y_before + max(r_before) + 0.10
+# The panel letter and title are drawn by fig02.R, on one baseline.
+panel_h <- y_header + header_h + 0.06
+
+if (y_domain + max(domain_size["h", ]) > y_after - max(r_after) - 0.03) {
+  stop("Domain labels would meet the lower circles.")
+}
+if (y_header < y_before + max(r_before) + 0.03) {
+  stop("Column headers would meet the upper circles.")
+}
+circle_left <- x_cols[1] - max(r_before[1], r_after[1])
+if (0.05 + stage_w + 0.04 > circle_left) {
+  stop("Before/After labels would meet the first circles.")
+}
+for (i in seq_len(6)) {
+  right_i <- x_cols[i] + header_size["w", i] / 2
+  left_j <- x_cols[i + 1] - header_size["w", i + 1] / 2
+  if (right_i + 0.03 > left_j) {
+    stop("Column headers would overlap.")
+  }
+}
+grDevices::dev.off()
+
+xs <- tibble(
+  col = factor(as.character(1:7), levels = as.character(1:7)),
+  x = x_cols
+)
+panel_data <- panel_data %>%
+  left_join(xs, by = "col") %>%
+  mutate(y = if_else(stage == "Before", y_before, y_after))
+
+header_labs <- tibble(
+  x = x_cols,
+  y = y_header,
+  label = header_txt
+)
 domain_labs <- tibble(
-  x = c(2.5, 5.5, 7),
+  x = c(mean(x_cols[1:4]), mean(x_cols[5:6]), x_cols[7]),
+  y = y_domain,
   label = c("Environmental", "CARSS", "Yearbook"),
   colour = c(COL_ENV, COL_RES, COL_YB)
 )
+dividers <- tibble(x = (x_cols[c(4, 6)] + x_cols[c(5, 7)]) / 2)
 
 # ---- plot -------------------------------------------------------------------
 
-fig02a <- ggplot(panel_data, aes(x = col, y = stage)) +
+fig02a <- ggplot(panel_data) +
+  geom_segment(
+    data = dividers,
+    aes(x = x, xend = x),
+    y = y_after - max(r_after),
+    yend = y_before + max(r_before),
+    colour = COL_MUTED,
+    linewidth = 0.3,
+    linetype = "dashed"
+  ) +
   geom_point(
-    aes(size = pt_size, colour = circle_col, fill = circle_fill),
+    aes(x = x, y = y, size = d_in * 25.4, colour = circle_col, fill = circle_fill),
     shape = 21,
-    stroke = 0.7
+    stroke = 0.25
   ) +
   geom_text(
-    aes(label = comma(n)),
-    size = 3.4,
+    aes(x = x, y = y, label = comma(n)),
+    size = pt_to_mm(NUM_PT),
     fontface = "bold",
+    family = "Helvetica",
     colour = COL_INK
   ) +
   geom_text(
     data = header_labs,
-    aes(x = col, label = label),
-    y = 2.52,
+    aes(x = x, y = y, label = label),
     vjust = 0,
-    size = 2.9,
+    size = pt_to_mm(HEADER_PT),
     fontface = "bold",
-    colour = COL_INK,
-    inherit.aes = FALSE
+    family = "Helvetica",
+    lineheight = 0.95,
+    colour = COL_INK
   ) +
   geom_text(
     data = domain_labs,
-    aes(x = x, label = label, colour = colour),
-    y = 0.28,
-    size = 3.3,
+    aes(x = x, y = y, label = label, colour = colour),
+    vjust = 0,
+    size = pt_to_mm(DOMAIN_PT),
     fontface = "bold",
-    inherit.aes = FALSE
+    family = "Helvetica"
   ) +
-  geom_segment(
-    data = tibble(x = c(4.5, 6.5)),
-    aes(x = x, xend = x, y = 0.72, yend = 2.28),
-    colour = COL_MUTED,
-    linewidth = 0.4,
-    linetype = "22",
-    inherit.aes = FALSE
+  geom_text(
+    data = tibble(y = c(y_before, y_after), label = c("Before", "After")),
+    aes(y = y, label = label),
+    x = 0.05,
+    hjust = 0,
+    vjust = 0.5,
+    size = pt_to_mm(STAGE_PT),
+    fontface = "bold",
+    family = "Helvetica",
+    colour = COL_INK
   ) +
   scale_colour_identity() +
   scale_fill_identity() +
   scale_size_identity() +
-  scale_x_discrete(
-    labels = NULL,
-    expand = expansion(mult = c(0.04, 0.02), add = c(0.55, 0.15))
+  coord_cartesian(
+    xlim = c(0, panel_w),
+    ylim = c(0, panel_h),
+    expand = FALSE
   ) +
-  scale_y_discrete(limits = c("After", "Before")) +
-  coord_cartesian(ylim = c(0.5, 2.72), clip = "off") +
-  labs(
-    title = "Unique values before vs after harmonization",
-    subtitle = "Environmental → CARSS → Yearbook; circle area scaled within each column"
-  ) +
-  theme_minimal(base_size = 10) +
+  theme_void() +
   theme(
-    plot.title = element_text(face = "bold", colour = COL_INK),
-    plot.subtitle = element_text(colour = COL_MUTED),
-    axis.title = element_blank(),
-    panel.grid = element_blank(),
-    legend.position = "none",
-    axis.text.x = element_blank(),
-    axis.ticks.x = element_blank(),
-    axis.text.y = element_text(
-      face = "bold", colour = COL_INK, size = 10, margin = margin(r = 14)
-    ),
-    plot.margin = margin(8, 22, 24, 8)
+    plot.margin = margin(0, 0, 0, 0),
+    plot.background = element_rect(fill = "white", colour = NA),
+    panel.background = element_rect(fill = "white", colour = NA)
   )
 
 fig02a
@@ -262,14 +386,28 @@ fig02a
 
 ggsave(
   file.path(out_dir, "fig02a_harmonization_uniques.pdf"),
-  fig02a, width = 8.5, height = 4.2, units = "in", bg = "white"
+  fig02a,
+  width = panel_w,
+  height = panel_h,
+  units = "in",
+  device = grDevices::cairo_pdf,
+  family = "Helvetica",
+  bg = "white"
 )
 ggsave(
   file.path(out_dir, "fig02a_harmonization_uniques.png"),
-  fig02a, width = 8.5, height = 4.2, units = "in", dpi = 300, bg = "white"
+  fig02a,
+  width = panel_w,
+  height = panel_h,
+  units = "in",
+  dpi = 300,
+  bg = "white"
 )
 
-message("Wrote figures/fig02a_harmonization_uniques.pdf/.png")
+message(
+  "Wrote figures/fig02a_harmonization_uniques.pdf/.png (",
+  round(panel_w, 2), " x ", round(panel_h, 2), " in)"
+)
 message(
   "env: abx ", n_env_abx_b, "→", n_env_abx_a,
   " | matrix ", n_env_matrix_b, "→", n_env_matrix_a,
