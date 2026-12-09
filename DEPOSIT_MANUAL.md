@@ -4,7 +4,7 @@
 
 - Data deposit published (restricted files). **Cite the concept DOI** (stable across versions): https://doi.org/10.5281/zenodo.22807174  
   Current version DOI (tables as of 20 Sep 2026 TMP-SMX fix): https://doi.org/10.5281/zenodo.22862670  
-- Software archive (GitHub release v1.0.1): https://doi.org/10.5281/zenodo.22807986  
+- Software archive (concept DOI; GitHub release v1.1.0): https://doi.org/10.5281/zenodo.22807986  
 - Repo scaffolding + source licensing docs: `LICENSE`, `CITATION.cff`, `.zenodo.json`, `SOURCES_AND_LICENSES.md`, `deposit/README_deposit.md`, `R/08_stage_deposit.R`
 
 Rebuild the local zip after curated-file or deposit-README updates:
@@ -28,13 +28,11 @@ On the **latest** data record (concept DOI resolves there) → **Edit**:
 3. Keep license **CC BY 4.0** and copyright naming both creators.
 4. Metadata-only edits do not require a new file version.
 
-## Before the next software release (code archive)
+## After GitHub release v1.1.0 (your Zenodo click)
 
-After figure/pipeline cleanup lands on the default publish branch:
-
-1. Confirm a clean clone can run `renv::restore()`, `Rscript run_pipeline.R`, and `Rscript run_figures.R`.
-2. Confirm `Rscript R/qa/verify_curated_outputs.R` is green against `SHA256SUMS`.
-3. Tag a new GitHub release (e.g. `v1.1.0`) so Zenodo mints a fresh software version DOI; update `CITATION.cff` and the manuscript Code availability statement to that tag/DOI.
+1. Wait for Zenodo to create a new **software** version draft from the GitHub release (usually a few minutes).
+2. Open the draft → check metadata → **Publish**.
+3. Optionally record the new **version DOI** in the manuscript Code availability line; keep citing the concept DOI `10.5281/zenodo.22807986` as the stable software link.
 4. Do **not** bump the data deposit unless curated tables changed.
 
 ## Your remaining steps (round 1)

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or the curated datasets, please cite both the software and the data deposit."
 title: "cn_antibiotics: harmonized environmental antibiotics, CARSS resistance, and China yearbook covariates"
-version: "1.0.1"
-date-released: "2026-09-17"
+version: "1.1.0"
+date-released: "2026-12-09"
 type: software
 authors:
   - family-names: Salimova
@@ -27,7 +27,7 @@ keywords:
 identifiers:
   - type: doi
     value: "10.5281/zenodo.22807986"
-    description: "Software DOI (Zenodo archive of GitHub release v1.0.1)"
+    description: "Software concept DOI (Zenodo archive of GitHub releases; current tag v1.1.0)"
   - type: doi
     value: "10.5281/zenodo.22807174"
     description: "Data deposit concept DOI (Zenodo curated tables; resolves to latest version; restricted files until acceptance)"
