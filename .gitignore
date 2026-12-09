@@ -9,6 +9,14 @@ data/raw/yearbook_data/yearbook_analysis_images/
 **/.DS_Store
 .cursor/**/*.mdc
 
+# Local R session / scratch
+Rplots.pdf
+R/figures/originals/
+
+# Per-panel figure intermediates (assemblers write figures/Figure_*.pdf)
+figures/fig0[23]*.pdf
+figures/fig0[23]*.png
+
 # Regenerable Zenodo staging (keep deposit/README_deposit.md tracked)
 deposit/zenodo_v1/
 deposit/*.zip

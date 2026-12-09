@@ -1,40 +1,58 @@
 # cn_antibiotics
 
-Pipeline to turn literature-derived raw environmental antibiotic concentrations, CARSS clinical resistance data, and China statistical yearbook variables into harmonized, cleaned, internally consistent datasets. 
+Pipeline that turns literature-derived environmental antibiotic concentrations, CARSS clinical resistance data, and China Statistical Yearbook variables into harmonized, analysis-ready tables, then rebuilds the Scientific Data manuscript figures and tables.
 
-## Setup
+## Quick start
 
-1. Open the project at the repository root (or set the working directory there). All paths are root-relative.
-2. Restore the R package library:
+From the repository root (or open `cn_antibiotics.Rproj`):
 
 ```r
 renv::restore()
 ```
 
-3. Packages load via [`.Rprofile`](.Rprofile) → [`R/setup.R`](R/setup.R). On macOS with Homebrew, `setup.R` sets GDAL / PROJ / udunits paths needed by `sf` for map plots.
-
-Run scripts with:
-
 ```bash
-Rscript R/01_clean_environmental_data.R
+Rscript run_pipeline.R    # R/01–R/07, then verify against SHA256SUMS
+Rscript run_figures.R     # figures/Figure_1.pdf … Figure_3.pdf
+Rscript -e "source('R/tables/tables_build.R')"
 ```
+
+Typical install time on a current laptop is 10–30 minutes for `renv::restore()` the first time. Rebuilding curated tables usually finishes in a few minutes; Figures 2–3 take longer because of map rendering.
+
+## Setup
+
+1. Working directory must be the repository root. All paths are root-relative.
+2. Restore the locked R package library with `renv::restore()`. The lockfile targets **R 4.3.2** (`renv.lock`).
+3. Packages load via [`.Rprofile`](.Rprofile) → [`R/setup.R`](R/setup.R). That file points CRAN at a Tsinghua mirror and, on macOS with Homebrew, sets GDAL / PROJ / udunits paths for `sf`.
+
+### System requirements
+
+| Need | Why |
+|------|-----|
+| R ≥ 4.3 (4.3.2 matches `renv.lock`) | pipeline + figures |
+| cairo (`capabilities("cairo")`) | `cairo_pdf` for Figures 1–3 (Helvetica embedded) |
+| GDAL, PROJ, udunits2 | `sf` map panels in Figures 2C and 3C |
+| China province shapefile | shipped in `data/raw/cn_shp/` |
+
+On macOS with Homebrew: `brew install gdal proj udunits`. Confirm cairo with `capabilities("cairo")` inside R.
 
 ## Directory layout
 
 | Path | Role |
 |------|------|
 | `data/raw/` | inputs |
-| `data/intermediate/` | Pipeline audits only (`validation/`) |
+| `data/intermediate/validation/` | QC audits from cleaning |
 | `data/output/primary/` | Province join set (main Sci Data products) |
 | `data/output/supporting/` | Finer-grain or full tables for reuse |
 | `data/output/meta/` | Codebook, join key, class lookup |
+| `SHA256SUMS` | Expected hashes of curated + validation files |
 | `R/01`–`R/07` (+ `R/04b`) | Pipeline scripts in run order |
 | `R/08_stage_deposit.R` | Stage Zenodo data zip under `deposit/` |
-| `deposit/` | Deposit readme + regenerable `zenodo_v1/` staging and zip |
-| `R/utils/` | Shared helpers (units, antibiotic classes, yearbook metrics, maps) |
-| `R/qa/` | Optional verification scripts (not required to reproduce outputs) |
-| `R/figures/` | Manuscript figure panel scripts → `figures/` |
-| `R/tables/` | Manuscript Tables 1–4 scripts → `tables/` |
+| `run_pipeline.R` / `run_figures.R` | One-shot runners |
+| `deposit/` | Deposit readme + regenerable staging/zip |
+| `R/utils/` | Shared helpers |
+| `R/qa/` | Verification helpers |
+| `R/figures/` | Manuscript figures → `figures/Figure_*.pdf` |
+| `R/tables/` | Manuscript Tables 1–4 → `tables/` |
 
 ### Raw inputs
 
@@ -51,7 +69,15 @@ Upstream licensing and attribution: [`SOURCES_AND_LICENSES.md`](SOURCES_AND_LICE
 
 ## Reproduce the pipeline
 
-Run from the repository root, in order:
+One shot:
+
+```bash
+Rscript run_pipeline.R                 # R/01–R/07 + hash check
+Rscript run_pipeline.R --stage-deposit # also run R/08
+Rscript run_pipeline.R --skip-verify   # skip SHA256SUMS check
+```
+
+Or step by step:
 
 ```bash
 Rscript R/01_clean_environmental_data.R   # → supporting/env_records.csv + env_site_records.csv
@@ -63,13 +89,14 @@ Rscript R/05_build_codebook.R             # → meta/codebook.csv
 Rscript R/06_build_join_key.R             # → meta/join_key.md + antibiotic_classes.csv
 Rscript R/07_curate_yearbook_core.R       # → primary/yearbook_province.csv + supporting manifest
 Rscript R/08_stage_deposit.R              # → deposit/zenodo_v1/ + cn_antibiotics_data_v1.0.0.zip
+Rscript R/qa/verify_curated_outputs.R     # compare to SHA256SUMS
 ```
 
-Steps 01–03 are independent of each other and can be run in any order. Steps 04 and 04b both require step 01. Step 05 requires curated tables from steps 01–04b. Step 06 needs env records, resistance, and yearbook tables plus the antibiotic class lookup. Step 07 requires step 03 only. Step 08 requires the curated tables listed in `R/08_stage_deposit.R`.
+Steps 01–03 are independent of each other. Steps 04 and 04b both require step 01. Step 05 requires curated tables from steps 01–04b. Step 06 needs env records, resistance, and yearbook tables plus the antibiotic class lookup. Step 07 requires step 03 only. Step 08 requires the curated tables listed in `R/08_stage_deposit.R`.
+
+CSV writers use `write_csv_reproducible()` so unchanged tables stay byte-identical across re-runs when the committed files are left in place.
 
 ### Primary outputs (`data/output/primary/`)
-
-Province-level join set — the main Scientific Data products:
 
 | File | Description |
 |------|-------------|
@@ -99,13 +126,39 @@ Join on English `province` (and `antibiotic` for env × CARSS; optionally `year`
 
 Use site tables for spatial or seasonal reuse. `season` is Zhang month (`1`–`12`) or sparse supplemental text; `location` strings are heterogeneous literature labels, not a formal site ID.
 
+## Reproduce manuscript figures and tables
+
+```bash
+Rscript run_figures.R            # Figure_1.pdf, Figure_2.pdf, Figure_3.pdf
+Rscript run_figures.R --only 1   # schematic only
+Rscript -e "source('R/tables/tables_build.R')"
+```
+
+Canonical submission PDFs are `figures/Figure_1.pdf`, `figures/Figure_2.pdf`, and `figures/Figure_3.pdf` (vector, Helvetica embedded, 18.3 cm wide). Details: [`R/figures/README.md`](R/figures/README.md).
+
+- Figure 1 is drawn entirely in R (`fig01_pipeline_schematic.R`); icons live in `R/figures/assets/`.
+- Figures 2 and 3 are assembled by `fig02.R` / `fig03.R` from panel scripts.
+- `figures/figures.odp` and `figures/figures.pdf` are legacy layout drafts and are **not** required to reproduce the manuscript figures.
+
+Frozen table CSVs under `tables/` are what the manuscript uses. Table 3 agreement scores in `tables/table03_spotcheck.csv` are curated by hand after sampling; the optional Python helper only rebuilds paper folders outside this repository. Details: [`R/tables/README.md`](R/tables/README.md).
+
 ## Optional QA
 
 ```bash
+Rscript R/qa/verify_curated_outputs.R
 Rscript R/qa/verify_antibiotic_names.R
 Rscript R/qa/verify_antibiotic_groups.R
 Rscript R/qa/build_antibiotic_group_lookup.R
 ```
+
+## Code availability
+
+Source: https://github.com/mandmeier/cn_antibiotics (MIT).  
+Archived release: https://doi.org/10.5281/zenodo.22807986 (cite the GitHub/Zenodo version used for the paper).
+
+Paste-ready Code availability blurb:
+
+> Custom R code to clean the inputs, build the curated tables, and produce manuscript figures and tables is available at https://github.com/mandmeier/cn_antibiotics (MIT) and archived on Zenodo (https://doi.org/10.5281/zenodo.22807986). Reproduce with `renv::restore()`, then `Rscript run_pipeline.R` and `Rscript run_figures.R` as described in the repository README.
 
 ## Data availability
 

@@ -69,7 +69,7 @@ codebook_row <- function(table, name, definition, type, allowed_values, units,
   )
 }
 
-# --- Yearbook: humanize metric names and map unit → type --------------------
+# --- Yearbook: humanize metric names and map unit to type --------------------
 
 humanize_yearbook_definition <- function(metric) {
   m <- str_match(metric, "^(E\\d{2}_\\d{2})_(.+)$")

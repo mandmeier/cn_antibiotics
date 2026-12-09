@@ -1,5 +1,5 @@
 # Harmonize antibiotic names in environmental measurements.
-# Cross-dataset joins with resistance use ~15 shared drug names; resistance combos stay separate.
+# Cross-dataset joins with resistance use ~15 shared drug names. resistance combos stay separate.
 
 source("R/utils/environmental_units.R")
 source("R/utils/antibiotic_classes.R")
@@ -137,7 +137,7 @@ paste_location_parts <- function(...) {
 # - strip paste "NA" artifacts
 # - collapse doubled province/municipality prefix (e.g. "Beijing Beijing …")
 # - lowercase generic place words (district, river, …)
-# - squish whitespace
+# - remove whitespace
 clean_location_label <- function(location, province = NULL) {
   loc <- as.character(location)
   loc <- if_else(
@@ -196,11 +196,11 @@ clean_location_label <- function(location, province = NULL) {
   if_else(is.na(loc) | loc == "", NA_character_, loc)
 }
 
-# Light season harmonization before site aggregation:
+# Season harmonization before site aggregation:
 # - month names (-> optional year) to Zhang-style "1"-"12"
 # - merge obvious synonyms
 # - drop non-season labels
-# Leave multi-season / phenology strings verbatim.
+# Leave multi-season / phenology strings as is
 clean_season_label <- function(season) {
   s <- as.character(season)
   s <- if_else(
@@ -510,7 +510,7 @@ environmental_clean <- environmental_clean %>%
   mutate(sample_year = parse_sample_year(sample_year)) %>%
 
   #### Harmonize antibiotic
-  # Removed because it is not clear if Zhi Su used Penicillin G or Penicillin V.
+  # Removed Su_2025 data because it is not clear if Zhi Su used Penicillin G or Penicillin V.
   # These are chemically distinct.
   {
     df <- .
@@ -781,7 +781,7 @@ environmental_clean <- environmental_clean %>%
 
 n_before_units <- nrow(environmental_clean)
 environmental_clean <- environmental_clean %>%
-  # unclear how to convert measurments measured in liquid sample to solid sludge,
+  # unclear how to convert measurements measured in liquid sample to solid sludge,
   # removed 7 measurements from sources N69, N92, N451
   filter(
     !(
@@ -789,7 +789,7 @@ environmental_clean <- environmental_clean %>%
         normalize_unit_string(concentration_unit) %in% c("mg/l", "µg/l")
     )
   ) %>%
-  # unclear how to convert measurments measured in solid sample to liquid surface water,
+  # unclear how to convert measurements measured in solid sample to liquid surface water,
   # removed 5 measurements from sources N453 and N459
   filter(
     !(
@@ -797,7 +797,7 @@ environmental_clean <- environmental_clean %>%
         normalize_unit_string(concentration_unit) %in% c("mg/kg", "ng/kg")
     )
   ) %>%
-  # unclear how to convert measurments measured in solid sample to liquid surface water,
+  # unclear how to convert measurements measured in solid sample to liquid surface water,
   # removed 21 measurements from sources N154, N453, N455, and N457
   filter(
     !(

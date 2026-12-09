@@ -1,6 +1,5 @@
-#### Create ONE value per specimen_type, province, antibiotic
 #### Select median measured value for each sample_type, province, antibiotic
-# goal is to get ONE representative measurement per sample_type, antibiotic and province
+# the goal is to get ONE representative measurement per sample_type, antibiotic and province
 # median does not exclude data, and as opposed to using mean or max, we are not susceptible to one-off high measurements from heavily polluted sites
 
 source("R/utils/reproducible_csv.R")

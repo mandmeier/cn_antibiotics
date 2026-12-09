@@ -28,6 +28,15 @@ On the **latest** data record (concept DOI resolves there) → **Edit**:
 3. Keep license **CC BY 4.0** and copyright naming both creators.
 4. Metadata-only edits do not require a new file version.
 
+## Before the next software release (code archive)
+
+After figure/pipeline cleanup lands on the default publish branch:
+
+1. Confirm a clean clone can run `renv::restore()`, `Rscript run_pipeline.R`, and `Rscript run_figures.R`.
+2. Confirm `Rscript R/qa/verify_curated_outputs.R` is green against `SHA256SUMS`.
+3. Tag a new GitHub release (e.g. `v1.1.0`) so Zenodo mints a fresh software version DOI; update `CITATION.cff` and the manuscript Code availability statement to that tag/DOI.
+4. Do **not** bump the data deposit unless curated tables changed.
+
 ## Your remaining steps (round 1)
 
 1. Grant **file access** on the data record to editors/reviewers when you have them.
