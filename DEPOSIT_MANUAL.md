@@ -4,7 +4,9 @@
 
 - Data deposit published (restricted files). **Cite the concept DOI** (stable across versions): https://doi.org/10.5281/zenodo.22807174  
   Current version DOI (tables as of 20 Sep 2026 TMP-SMX fix): https://doi.org/10.5281/zenodo.22862670  
-- Software archive (concept DOI; GitHub release v1.1.0): https://doi.org/10.5281/zenodo.22807986  
+- Software archive (concept DOI): https://doi.org/10.5281/zenodo.22807986  
+  Current software version DOI (GitHub release v1.1.0): https://doi.org/10.5281/zenodo.25023500  
+
 - Repo scaffolding + source licensing docs: `LICENSE`, `CITATION.cff`, `.zenodo.json`, `SOURCES_AND_LICENSES.md`, `deposit/README_deposit.md`, `R/08_stage_deposit.R`
 
 Rebuild the local zip after curated-file or deposit-README updates:
@@ -28,12 +30,9 @@ On the **latest** data record (concept DOI resolves there) → **Edit**:
 3. Keep license **CC BY 4.0** and copyright naming both creators.
 4. Metadata-only edits do not require a new file version.
 
-## After GitHub release v1.1.0 (your Zenodo click)
+## Software v1.1.0 status
 
-1. Wait for Zenodo to create a new **software** version draft from the GitHub release (usually a few minutes).
-2. Open the draft → check metadata → **Publish**.
-3. Optionally record the new **version DOI** in the manuscript Code availability line; keep citing the concept DOI `10.5281/zenodo.22807986` as the stable software link.
-4. Do **not** bump the data deposit unless curated tables changed.
+GitHub release `v1.1.0` auto-archived and published on Zenodo as https://doi.org/10.5281/zenodo.25023500. Cite the concept DOI `10.5281/zenodo.22807986` in the paper; pin the version DOI when you need the exact snapshot. Do **not** bump the data deposit unless curated tables changed.
 
 ## Your remaining steps (round 1)
 
@@ -45,5 +44,6 @@ On the **latest** data record (concept DOI resolves there) → **Edit**:
 1. Open the Zenodo **data** files (public download) under CC BY 4.0.
 2. Confirm DOIs plus Zhang Figshare citation in the Data Descriptor Data Availability section:
    - Data (concept): https://doi.org/10.5281/zenodo.22807174
-   - Software: https://doi.org/10.5281/zenodo.22807986
+   - Software (concept): https://doi.org/10.5281/zenodo.22807986  
+   - Software (v1.1.0): https://doi.org/10.5281/zenodo.25023500
    - Zhang Figshare: https://doi.org/10.6084/m9.figshare.19692241.v1

@@ -154,7 +154,7 @@ Rscript R/qa/build_antibiotic_group_lookup.R
 ## Code availability
 
 Source: https://github.com/mandmeier/cn_antibiotics (MIT).  
-Archived release: https://doi.org/10.5281/zenodo.22807986 (concept DOI; current GitHub tag `v1.1.0`).
+Archived release: https://doi.org/10.5281/zenodo.22807986 (concept DOI). Current version (`v1.1.0`): https://doi.org/10.5281/zenodo.25023500.
 
 Paste-ready Code availability blurb:
 
