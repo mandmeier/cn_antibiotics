@@ -4,7 +4,7 @@ Harmonized environmental antibiotic concentrations (China), CARSS clinical resis
 
 **License (this curated package):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The CC BY 4.0 grant covers **our harmonization, cleaning, derived tables, codebook, and join keys**. It does **not** replace the licenses or terms of upstream sources.
 
-**Software / pipeline:** https://github.com/mandmeier/cn_antibiotics (MIT). Software DOI: https://doi.org/10.5281/zenodo.22807986 (concept; GitHub release v1.1.0).
+**Software / pipeline:** https://github.com/mandmeier/cn_antibiotics (MIT). Software DOI: https://doi.org/10.5281/zenodo.22807986 (concept).
 
 **Data DOI (concept; all versions):** https://doi.org/10.5281/zenodo.22807174 (resolves to the latest Zenodo version; files restricted until acceptance). Do not hard-code a version DOI in this file — it would go stale on the next upload.
 
@@ -21,7 +21,7 @@ meta/          codebook, join key, class lookup, env_sources
 | File | Description |
 |---|---|
 | `env_province.csv` | Median concentration per sample type × province × antibiotic |
-| `resistance_province.csv` | Cleaned CARSS resistance panel (31 provinces) |
+| `resistance_province.csv` | Cleaned CARSS resistance panel (31 provinces; cells with zero isolates tested omitted) |
 | `yearbook_province.csv` | 24 One Health yearbook covariates with `year` (population / urban share 2015–2024; other metrics 2024 vintage) |
 
 | Use case | Start with |
@@ -61,7 +61,7 @@ This Zenodo package contains **derived / curated tables only**. We do **not** re
 ### Clinical resistance (CARSS)
 
 - **Upstream:** China Antimicrobial Resistance Surveillance System (CARSS) provincial antimicrobial susceptibility surveillance products (https://www.carss.cn/).
-- **What we did:** Cleaned and reshaped a CARSS-derived panel into `resistance_province.csv` for province-level joins.
+- **What we did:** Cleaned and reshaped a CARSS-derived panel into `resistance_province.csv` for province-level joins. Kept the 31 provincial units, dropped the national total and combination drugs except trimethoprim/sulfamethoxazole, and omitted cells with zero isolates tested. A missing province-year-species-drug cell is untested or off the panel, not 0% resistance. Measured zeros, where isolates were tested and none were resistant, are retained.
 - **Not in this deposit:** raw CARSS distribution files; obtain current CARSS products from the official CARSS channels under their terms of use.
 
 ### Yearbook covariates (NBS)

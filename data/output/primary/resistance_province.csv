@@ -702,7 +702,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2019,Heilongjiang,A. baumannii,Cefotaxime,Beta-lactams,1014,34.41814482212067,349,18.2445764541626,185,47.337278723716736,480
 2019,Heilongjiang,A. baumannii,Tobramycin,Other,2789,51.380425691604614,1433,1.613481529057026,45,47.006094455718994,1311
 2019,Heilongjiang,A. baumannii,Gentamicin,Other,6124,43.71325969696045,2677,10.48334389925003,642,45.80339789390564,2805
-2019,Heilongjiang,A. baumannii,Aztreonam,Beta-lactams,0,0,0,0,0,0,0
 2019,Shanghai,S. aureus,Linezolid,Other,11203,0,0,0,0,100,11203
 2019,Shanghai,S. aureus,Vancomycin,Other,10853,0,0,0,0,100,10853
 2019,Shanghai,S. aureus,Teicoplanin,Other,2933,0,0,0,0,100,2933
@@ -719,7 +718,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2019,Shanghai,S. aureus,Amikacin,Other,320,20.937499403953552,67,25,80,54.06249761581421,173
 2019,Shanghai,S. aureus,Erythromycin,Macrolides,11171,54.453498125076294,6083,1.056306529790163,118,44.49019730091095,4970
 2019,Shanghai,S. aureus,Penicillin G,Beta-lactams,11175,90.42505621910097,10105,0,0,9.574943780899048,1070
-2019,Shanghai,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2019,Shanghai,E. coli,Ertapenem,Beta-lactams,12197,2.0988767966628075,256,0.1803722232580185,22,97.72074818611144,11919
 2019,Shanghai,E. coli,Imipenem,Beta-lactams,24272,2.1423863247036934,520,0.31723796855658293,77,97.54037857055664,23675
 2019,Shanghai,E. coli,Meropenem,Beta-lactams,22583,2.262764051556587,511,0.21254925522953272,48,97.52468466758728,22024
@@ -2237,7 +2235,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2019,Tibet,E. coli,Cefuroxime,Beta-lactams,741,58.70445370674133,435,5.93792162835598,44,35.35762429237366,262
 2019,Tibet,E. coli,Ampicillin,Beta-lactams,715,73.28671216964722,524,7.5524479150772095,54,19.160838425159454,137
 2019,Tibet,E. coli,Cefazolin,Beta-lactams,590,72.88135886192322,430,17.62711852788925,104,9.49152559041977,56
-2019,Tibet,E. coli,Tigecycline,Tetracyclines,0,0,0,0,0,0,0
 2019,Tibet,K. pneumoniae,Cefotetan,Beta-lactams,30,0,0,0,0,100,30
 2019,Tibet,K. pneumoniae,Meropenem,Beta-lactams,263,0,0,0,0,100,263
 2019,Tibet,K. pneumoniae,Ertapenem,Beta-lactams,33,0,0,0,0,100,33
@@ -2259,7 +2256,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2019,Tibet,K. pneumoniae,Cefuroxime,Beta-lactams,140,47.85714149475098,67,10.000000149011612,14,42.14285612106323,59
 2019,Tibet,K. pneumoniae,Cefazolin,Beta-lactams,257,54.08560037612915,139,30.35019338130951,78,15.564201772212982,40
 2019,Tibet,K. pneumoniae,Ampicillin,Beta-lactams,267,88.014984130859375,235,11.235955357551576,30,0.749063678085804,2
-2019,Tibet,K. pneumoniae,Tigecycline,Tetracyclines,0,0,0,0,0,0,0
 2019,Tibet,P. aeruginosa,Meropenem,Beta-lactams,78,1.2820512987673285,1,0,0,98.71794581413268,77
 2019,Tibet,P. aeruginosa,Amikacin,Other,54,0,0,3.703703731298446,2,96.29629850387572,52
 2019,Tibet,P. aeruginosa,Gentamicin,Other,142,6.338027864694595,9,2.11267601698637,3,91.54929518699646,130
@@ -2271,7 +2267,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2019,Tibet,P. aeruginosa,Cefepime,Beta-lactams,171,8.187134563922882,14,12.280701845884323,21,79.53216433525085,136
 2019,Tibet,P. aeruginosa,Aztreonam,Beta-lactams,78,17.94871836900711,14,10.256410390138626,8,71.79487347602844,56
 2019,Tibet,P. aeruginosa,Piperacillin,Beta-lactams,48,43.75,21,8.33333358168602,4,47.91666567325592,23
-2019,Tibet,P. aeruginosa,Polymyxin B,Other,0,0,0,0,0,0,0
 2019,Tibet,A. baumannii,Minocycline,Tetracyclines,85,0,0,3.5294119268655777,3,96.47058844566344,82
 2019,Tibet,A. baumannii,Amikacin,Other,47,4.2553190141916275,2,4.2553190141916275,2,91.4893627166748,43
 2019,Tibet,A. baumannii,Tobramycin,Other,32,12.5,4,0,0,87.5,28
@@ -2285,8 +2280,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2019,Tibet,A. baumannii,Ceftriaxone,Beta-lactams,22,22.727273404598236,5,22.727273404598236,5,54.54545617103577,12
 2019,Tibet,A. baumannii,Cefotaxime,Beta-lactams,23,0,0,47.826087474823,11,52.173912525177,12
 2019,Tibet,A. baumannii,Aztreonam,Beta-lactams,41,58.53658318519592,24,24.39024448394775,10,17.073170840740204,7
-2019,Tibet,A. baumannii,Polymyxin B,Other,0,0,0,0,0,0,0
-2019,Tibet,A. baumannii,Tigecycline,Tetracyclines,0,0,0,0,0,0,0
 2019,Shaanxi,S. aureus,Linezolid,Other,7003,0,0,0,0,100,7003
 2019,Shaanxi,S. aureus,Vancomycin,Other,7023,0,0,0,0,100,7023
 2019,Shaanxi,S. aureus,Teicoplanin,Other,1556,0,0,0,0,100,1556
@@ -3438,7 +3431,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2020,Shanghai,S. aureus,Oxacillin,Beta-lactams,8306,44.73874270915985,3716,0,0,55.26125431060791,4590
 2020,Shanghai,S. aureus,Erythromycin,Macrolides,9900,51.71717405319214,5120,1.0505050420761108,104,47.23232388496399,4676
 2020,Shanghai,S. aureus,Penicillin G,Beta-lactams,9926,90.2276873588562,8956,0,0,9.772314876317978,970
-2020,Shanghai,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2020,Shanghai,E. coli,Tigecycline,Tetracyclines,17170,0.2504368079826236,43,1.1531741358339789,198,98.59638810157776,16929
 2020,Shanghai,E. coli,Meropenem,Beta-lactams,22158,2.238469198346138,496,0.11733911233022808,26,97.64419198036194,21636
 2020,Shanghai,E. coli,Imipenem,Beta-lactams,22954,2.1869827061891556,502,0.2134704263880849,49,97.59954810142516,22403
@@ -3699,7 +3691,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2020,Anhui,S. aureus,Oxacillin,Beta-lactams,7809,38.07145655155182,2973,0,0,61.92854642868042,4836
 2020,Anhui,S. aureus,Erythromycin,Macrolides,8500,57.57647156715393,4894,1.6235293820500374,138,40.79999923706055,3468
 2020,Anhui,S. aureus,Penicillin G,Beta-lactams,7770,93.9253568649292,7298,0,0,6.07464611530304,472
-2020,Anhui,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2020,Anhui,E. coli,Tigecycline,Tetracyclines,8768,0.03421532746870071,3,0.25091241113841534,22,99.71487522125244,8743
 2020,Anhui,E. coli,Meropenem,Beta-lactams,5097,1.137924287468195,58,0.11771629797294736,6,98.74435663223268,5033
 2020,Anhui,E. coli,Ertapenem,Beta-lactams,17047,1.2084237299859524,206,0.2229131292551756,38,98.56866598129272,16803
@@ -4973,7 +4964,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2020,Tibet,P. aeruginosa,Imipenem,Beta-lactams,139,12.230215966701508,17,1.4388489536941051,2,86.33093237876892,120
 2020,Tibet,P. aeruginosa,Ceftazidime,Beta-lactams,158,10.126582533121107,16,6.329113990068436,10,83.54430198669434,132
 2020,Tibet,P. aeruginosa,Aztreonam,Beta-lactams,68,17.64705926179886,12,8.82352963089943,6,73.52941036224365,50
-2020,Tibet,P. aeruginosa,Polymyxin B,Other,0,0,0,0,0,0,0
 2020,Tibet,A. baumannii,Tigecycline,Tetracyclines,92,3.260869532823562,3,0,0,96.7391312122345,89
 2020,Tibet,A. baumannii,Minocycline,Tetracyclines,109,3.669724613428116,4,7.339449226856232,8,88.99082541465759,97
 2020,Tibet,A. baumannii,Gentamicin,Other,68,20.588235557079315,14,2.9411764815449715,2,76.47058963775635,52
@@ -4988,7 +4978,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2020,Tibet,A. baumannii,Ciprofloxacin,Fluoroquinolones,164,52.439022064208984,86,0,0,47.56097495555878,78
 2020,Tibet,A. baumannii,Ceftriaxone,Beta-lactams,20,60.00000238418579,12,15.000000596046448,3,25,5
 2020,Tibet,A. baumannii,Aztreonam,Beta-lactams,54,51.851850748062134,28,25.925925374031067,14,22.22222238779068,12
-2020,Tibet,A. baumannii,Polymyxin B,Other,0,0,0,0,0,0,0
 2020,Shaanxi,S. aureus,Linezolid,Other,6712,0,0,0,0,100,6712
 2020,Shaanxi,S. aureus,Vancomycin,Other,6864,0,0,0,0,100,6864
 2020,Shaanxi,S. aureus,Teicoplanin,Other,2986,0,0,0,0,100,2986
@@ -5818,7 +5807,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Inner Mongolia,E. coli,Ciprofloxacin,Fluoroquinolones,10397,62.344908714294434,6482,2.1448494866490364,223,35.510241985321045,3692
 2021,Inner Mongolia,E. coli,Cefazolin,Beta-lactams,1079,71.08433842658997,767,8.989805728197098,97,19.925856590270996,215
 2021,Inner Mongolia,E. coli,Ampicillin,Beta-lactams,9457,81.82298541069031,7738,1.554404105991125,147,16.62260740995407,1572
-2021,Inner Mongolia,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Inner Mongolia,K. pneumoniae,Ertapenem,Beta-lactams,6575,3.5741444677114487,235,0.36501900758594275,24,96.06083631515504,6316
 2021,Inner Mongolia,K. pneumoniae,Meropenem,Beta-lactams,5664,3.7076272070407863,210,0.24717513006180525,14,96.04519605636597,5440
 2021,Inner Mongolia,K. pneumoniae,Amikacin,Other,9456,4.600253701210022,435,0.08460236713290215,8,95.31514644622804,9013
@@ -5841,7 +5829,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Inner Mongolia,K. pneumoniae,Cefazolin,Beta-lactams,629,44.35611963272095,279,7.313195616006851,46,48.33068251609802,304
 2021,Inner Mongolia,K. pneumoniae,Nitrofurantoin,Other,1620,27.345678210258484,443,47.40740656852722,768,25.246912240982056,409
 2021,Inner Mongolia,K. pneumoniae,Ampicillin,Beta-lactams,979,88.86619210243225,870,9.703779220581056,95,1.430030632764101,14
-2021,Inner Mongolia,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Inner Mongolia,P. aeruginosa,Polymyxin B,Other,499,1.4028056524693966,7,0,0,98.59719276428224,492
 2021,Inner Mongolia,P. aeruginosa,Amikacin,Other,4971,2.7962179854512215,139,1.48863410577178,74,95.7151472568512,4758
 2021,Inner Mongolia,P. aeruginosa,Tobramycin,Other,3763,5.633802711963654,212,1.4881743118166924,56,92.87802577018738,3495
@@ -5907,7 +5894,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Liaoning,E. coli,Ciprofloxacin,Fluoroquinolones,11080,67.63538122177124,7494,2.7888087555766106,309,29.575812816619873,3277
 2021,Liaoning,E. coli,Cefazolin,Beta-lactams,3307,74.99244213104248,2480,7.16661661863327,237,17.84094274044037,590
 2021,Liaoning,E. coli,Ampicillin,Beta-lactams,11684,84.38034653663635,9859,1.50633342564106,176,14.11331743001938,1649
-2021,Liaoning,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Liaoning,K. pneumoniae,Tigecycline,Tetracyclines,4265,1.61781944334507,69,5.4630715399980545,233,92.91911125183104,3963
 2021,Liaoning,K. pneumoniae,Ertapenem,Beta-lactams,3595,7.677329331636429,276,0.5285118240863085,19,91.79415702819824,3300
 2021,Liaoning,K. pneumoniae,Amikacin,Other,10478,9.076159447431564,951,0.0858942570630461,9,90.83794355392456,9518
@@ -5930,7 +5916,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Liaoning,K. pneumoniae,Cefazolin,Beta-lactams,4652,45.679277181625366,2125,13.413585722446442,624,40.90713560581207,1903
 2021,Liaoning,K. pneumoniae,Nitrofurantoin,Other,2749,37.68643140792847,1036,42.342668771743774,1164,19.97089833021164,549
 2021,Liaoning,K. pneumoniae,Ampicillin,Beta-lactams,4599,94.0204381942749,4324,5.0663188099861145,233,0.9132419712841512,42
-2021,Liaoning,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Liaoning,P. aeruginosa,Polymyxin B,Other,813,2.3370234295725822,19,0,0,97.66297936439514,794
 2021,Liaoning,P. aeruginosa,Amikacin,Other,5887,6.132155656814575,361,1.6646848991513252,98,92.2031581401825,5428
 2021,Liaoning,P. aeruginosa,Tobramycin,Other,5418,11.8863046169281,644,1.4211886562407017,77,86.6925060749054,4697
@@ -6151,7 +6136,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Shanghai,S. aureus,Oxacillin,Beta-lactams,10305,43.70693862438202,4504,0,0,56.29306435585022,5801
 2021,Shanghai,S. aureus,Erythromycin,Macrolides,11051,48.81911277770996,5395,0.8325038477778435,92,50.34838318824768,5564
 2021,Shanghai,S. aureus,Penicillin G,Beta-lactams,11078,89.00523781776428,9860,0,0,10.994764417409897,1218
-2021,Shanghai,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2021,Shanghai,E. coli,Tigecycline,Tetracyclines,16933,0.2539420034736395,43,0.7441091351211071,126,99.00195002555849,16764
 2021,Shanghai,E. coli,Polymyxin B,Other,1582,1.3274336233735085,21,0,0,98.6725687980652,1561
 2021,Shanghai,E. coli,Ertapenem,Beta-lactams,11680,1.8493151292204857,216,0.1883561606518924,22,97.96232581138612,11442
@@ -6352,7 +6336,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Zhejiang,E. coli,Cefuroxime,Beta-lactams,17000,46.970587968826294,7985,3.311764821410179,563,49.7176468372345,8452
 2021,Zhejiang,E. coli,Cefazolin,Beta-lactams,3721,61.30072474479675,2281,10.319806635379791,384,28.379467129707336,1056
 2021,Zhejiang,E. coli,Ampicillin,Beta-lactams,19879,78.65586876869202,15636,1.9668998196721077,391,19.37723159790039,3852
-2021,Zhejiang,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Zhejiang,K. pneumoniae,Tigecycline,Tetracyclines,21387,2.1508393809199333,460,3.0953383073210716,662,94.7538197040558,20265
 2021,Zhejiang,K. pneumoniae,Amikacin,Other,25658,5.612284690141678,1440,0.3078961744904518,79,94.07981634140016,24139
 2021,Zhejiang,K. pneumoniae,Ertapenem,Beta-lactams,21981,10.126927495002748,2226,0.2820617752149701,62,89.59100842475891,19693
@@ -6375,7 +6358,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Zhejiang,K. pneumoniae,Cefazolin,Beta-lactams,3653,30.05748689174652,1098,12.701888382434843,464,57.240623235702515,2091
 2021,Zhejiang,K. pneumoniae,Nitrofurantoin,Other,5226,43.551474809646606,2276,41.90585613250733,2190,14.542670547962189,760
 2021,Zhejiang,K. pneumoniae,Ampicillin,Beta-lactams,4607,89.97178077697754,4145,8.508791029453278,392,1.5194269828498363,70
-2021,Zhejiang,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Zhejiang,P. aeruginosa,Polymyxin B,Other,900,3.777777776122093,34,0,0,96.22222185134888,866
 2021,Zhejiang,P. aeruginosa,Amikacin,Other,13231,2.72088274359703,360,1.488927472382784,197,95.7901895046234,12674
 2021,Zhejiang,P. aeruginosa,Tobramycin,Other,12234,4.659146815538406,570,1.0789602994918823,132,94.26189064979552,11532
@@ -6418,7 +6400,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Anhui,S. aureus,Oxacillin,Beta-lactams,9845,37.745049595832825,3716,0,0,62.254953384399414,6129
 2021,Anhui,S. aureus,Erythromycin,Macrolides,9943,53.49491834640503,5319,1.3677963986992836,136,45.13728320598602,4488
 2021,Anhui,S. aureus,Penicillin G,Beta-lactams,9222,93.59140992164612,8631,0,0,6.408587843179703,591
-2021,Anhui,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2021,Anhui,E. coli,Tigecycline,Tetracyclines,12458,0.08829667931422591,11,0.42542945593595505,53,99.4862735271454,12394
 2021,Anhui,E. coli,Ertapenem,Beta-lactams,21052,1.3490404933691025,284,0.2280068350955844,48,98.42295050621031,20720
 2021,Anhui,E. coli,Meropenem,Beta-lactams,5641,1.4890977181494236,84,0.1418188214302063,8,98.3690857887268,5549
@@ -6909,7 +6890,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Hubei,K. pneumoniae,Cefuroxime,Beta-lactams,12447,34.43399965763092,4286,2.249537967145443,280,63.3164644241333,7881
 2021,Hubei,K. pneumoniae,Cefazolin,Beta-lactams,10384,39.83050882816315,4136,11.084360629320145,1151,49.08513128757477,5097
 2021,Hubei,K. pneumoniae,Ampicillin,Beta-lactams,9129,94.80775594711304,8655,3.987293317914009,364,1.2049512937664986,110
-2021,Hubei,K. pneumoniae,Nitrofurantoin,Other,0,0,0,0,0,0,0
 2021,Hubei,P. aeruginosa,Polymyxin B,Other,3069,1.8246985971927645,56,0,0,98.17529916763306,3013
 2021,Hubei,P. aeruginosa,Amikacin,Other,13189,3.1541436910629272,416,1.3041170313954351,172,95.54173946380617,12601
 2021,Hubei,P. aeruginosa,Tobramycin,Other,8850,4.51977401971817,400,0.9830508381128312,87,94.49717402458192,8363
@@ -7292,7 +7272,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Hainan,A. baumannii,Gentamicin,Other,2279,46.336111426353455,1056,7.415533065795898,169,46.24835550785065,1054
 2021,Hainan,A. baumannii,Cefotaxime,Beta-lactams,979,44.02451515197754,431,18.18181872367859,178,37.79366612434387,370
 2021,Hainan,A. baumannii,Ceftriaxone,Beta-lactams,1588,51.700252294540405,821,15.74307233095169,250,32.556673884391785,517
-2021,Hainan,A. baumannii,Aztreonam,Beta-lactams,0,0,0,0,0,0,0
 2021,Chongqing,S. aureus,Linezolid,Other,12456,0,0,0,0,100,12456
 2021,Chongqing,S. aureus,Vancomycin,Other,12389,0,0,0,0,100,12389
 2021,Chongqing,S. aureus,Teicoplanin,Other,5068,0,0,0,0,100,5068
@@ -7443,7 +7422,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Sichuan,K. pneumoniae,Cefazolin,Beta-lactams,15557,32.12701678276062,4998,11.216815561056135,1745,56.65616989135742,8814
 2021,Sichuan,K. pneumoniae,Nitrofurantoin,Other,17115,26.81857943534851,4590,43.30119788646698,7411,29.88022267818451,5114
 2021,Sichuan,K. pneumoniae,Ampicillin,Beta-lactams,23138,84.42821502685547,19535,13.116949796676636,3035,2.45483610779047,568
-2021,Sichuan,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Sichuan,P. aeruginosa,Amikacin,Other,17443,1.6109613701701164,281,1.8173478543758392,317,96.57168984413148,16845
 2021,Sichuan,P. aeruginosa,Tobramycin,Other,16710,3.117893449962139,521,0.8557749912142754,143,96.02633118629456,16046
 2021,Sichuan,P. aeruginosa,Polymyxin B,Other,388,4.381443187594414,17,0,0,95.61855792999268,371
@@ -7687,7 +7665,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Tibet,E. coli,Cefuroxime,Beta-lactams,381,54.85564470291138,209,2.8871390968561172,11,42.257216572761536,161
 2021,Tibet,E. coli,Ampicillin,Beta-lactams,568,67.78169274330139,385,17.781689763069153,101,14.436618983745577,82
 2021,Tibet,E. coli,Cefazolin,Beta-lactams,440,72.27272987365723,318,24.54545497894287,108,3.181818127632141,14
-2021,Tibet,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Tibet,K. pneumoniae,Cefotetan,Beta-lactams,32,0,0,0,0,100,32
 2021,Tibet,K. pneumoniae,Amikacin,Other,453,0.44150110334157944,2,0.22075055167078972,1,99.33775067329408,450
 2021,Tibet,K. pneumoniae,Tigecycline,Tetracyclines,265,0,0,0.7547169923782349,2,99.245285987854,263
@@ -7710,7 +7687,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Tibet,K. pneumoniae,Cefotaxime,Beta-lactams,167,34.730538725852966,58,4.191616922616959,7,61.077845096588135,102
 2021,Tibet,K. pneumoniae,Cefazolin,Beta-lactams,199,46.23115658760071,92,40.2010053396225,80,13.567839562892914,27
 2021,Tibet,K. pneumoniae,Ampicillin,Beta-lactams,234,85.04273295402527,199,13.247863948345184,31,1.7094017937779429,4
-2021,Tibet,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Tibet,P. aeruginosa,Polymyxin B,Other,10,0,0,0,0,100,10
 2021,Tibet,P. aeruginosa,Amikacin,Other,120,0.8333333767950535,1,1.666666753590107,2,97.5000023841858,117
 2021,Tibet,P. aeruginosa,Tobramycin,Other,120,3.333333507180214,4,0.8333333767950535,1,95.83333134651184,115
@@ -7737,7 +7713,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Tibet,A. baumannii,Cefotaxime,Beta-lactams,121,49.58677589893341,60,28.099173307418823,34,22.314049303531647,27
 2021,Tibet,A. baumannii,Aztreonam,Beta-lactams,42,35.71428656578064,15,45.23809552192688,19,19.0476194024086,8
 2021,Tibet,A. baumannii,Ceftriaxone,Beta-lactams,100,60.00000238418579,60,31.999999284744263,32,7.999999821186066,8
-2021,Tibet,A. baumannii,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Shaanxi,S. aureus,Linezolid,Other,7316,0,0,0,0,100,7316
 2021,Shaanxi,S. aureus,Vancomycin,Other,7314,0,0,0,0,100,7314
 2021,Shaanxi,S. aureus,Teicoplanin,Other,4609,0,0,0,0,100,4609
@@ -8132,7 +8107,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Xinjiang,E. coli,Ciprofloxacin,Fluoroquinolones,15332,48.53900372982025,7442,2.1784503012895584,334,49.2825448513031,7556
 2021,Xinjiang,E. coli,Ampicillin,Beta-lactams,14934,77.38047242164612,11556,1.593678817152977,238,21.025846898555756,3140
 2021,Xinjiang,E. coli,Cefazolin,Beta-lactams,2446,66.35323166847229,1623,12.714636325836182,311,20.932133495807648,512
-2021,Xinjiang,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Xinjiang,K. pneumoniae,Ertapenem,Beta-lactams,2599,1.9622931256890297,51,0.192381686065346,5,97.8453278541565,2543
 2021,Xinjiang,K. pneumoniae,Amikacin,Other,11043,3.332427889108658,368,0.08149959030561149,9,96.58607244491576,10666
 2021,Xinjiang,K. pneumoniae,Tigecycline,Tetracyclines,1467,2.7266530320048332,40,2.7266530320048332,40,94.5466935634613,1387
@@ -8155,7 +8129,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2021,Xinjiang,K. pneumoniae,Cefazolin,Beta-lactams,1935,28.68216931819916,555,27.286821603775024,528,44.03100907802582,852
 2021,Xinjiang,K. pneumoniae,Nitrofurantoin,Other,671,18.92697513103485,127,47.242921590805054,317,33.830103278160095,227
 2021,Xinjiang,K. pneumoniae,Ampicillin,Beta-lactams,1007,88.67924809455872,893,8.540218323469162,86,2.780536189675331,28
-2021,Xinjiang,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2021,Xinjiang,P. aeruginosa,Amikacin,Other,3865,1.8628720194101336,72,0.6985769607126713,27,97.43854999542236,3766
 2021,Xinjiang,P. aeruginosa,Polymyxin B,Other,119,5.042016878724098,6,0,0,94.95798349380492,113
 2021,Xinjiang,P. aeruginosa,Tobramycin,Other,3515,4.210526496171951,148,0.9388335980474948,33,94.85064148902892,3334
@@ -8310,7 +8283,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tianjin,E. coli,Levofloxacin,Fluoroquinolones,18026,46.59935534000397,8400,3.245312348008156,585,50.15532970428467,9041
 2022,Tianjin,E. coli,Cefazolin,Beta-lactams,1609,50.40397644042969,811,22.311994433403015,359,27.28402614593506,439
 2022,Tianjin,E. coli,Ampicillin,Beta-lactams,13526,75.07023215293884,10154,1.7817536368966105,241,23.148010671138763,3131
-2022,Tianjin,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Tianjin,K. pneumoniae,Amikacin,Other,20723,4.873811826109886,1010,0.06755778449587524,14,95.05863189697266,19699
 2022,Tianjin,K. pneumoniae,Imipenem,Beta-lactams,20693,7.157009840011597,1481,0.3817716147750616,79,92.46121644973756,19133
 2022,Tianjin,K. pneumoniae,Cefotetan,Beta-lactams,10662,7.034327834844589,750,0.6002625916153193,64,92.3654079437256,9848
@@ -8333,7 +8305,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tianjin,K. pneumoniae,Cefazolin,Beta-lactams,2914,26.2525737285614,765,32.91009068489075,959,40.83733558654785,1190
 2022,Tianjin,K. pneumoniae,Nitrofurantoin,Other,9339,24.60648864507675,2298,54.21351194381714,5063,21.17999792098999,1978
 2022,Tianjin,K. pneumoniae,Ampicillin,Beta-lactams,13456,86.2589180469513,11607,12.291914224624634,1654,1.4491676352918148,195
-2022,Tianjin,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Tianjin,P. aeruginosa,Amikacin,Other,9194,1.6641287133097649,153,1.0550359264016151,97,97.28083610534668,8944
 2022,Tianjin,P. aeruginosa,Polymyxin B,Other,90,3.333333507180214,3,0,0,96.66666388511658,87
 2022,Tianjin,P. aeruginosa,Tobramycin,Other,8840,3.382353112101555,299,0.8257918991148472,73,95.79185247421265,8468
@@ -8666,7 +8637,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Liaoning,E. coli,Ciprofloxacin,Fluoroquinolones,12500,65.85599780082703,8232,2.3679999634623528,296,31.775999069213867,3972
 2022,Liaoning,E. coli,Cefazolin,Beta-lactams,3905,68.86043548583984,2689,7.938539981842041,310,23.201024532318115,906
 2022,Liaoning,E. coli,Ampicillin,Beta-lactams,13982,83.20698142051697,11634,1.4089543372392654,197,15.384064614772797,2151
-2022,Liaoning,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Liaoning,K. pneumoniae,Amikacin,Other,14635,5.206696316599846,762,0.10932695586234333,16,94.68397498130798,13857
 2022,Liaoning,K. pneumoniae,Tigecycline,Tetracyclines,3885,1.1325611732900145,44,5.945945903658867,231,92.92149543762208,3610
 2022,Liaoning,K. pneumoniae,Ertapenem,Beta-lactams,4404,7.538601011037827,332,0.7266121916472912,32,91.73478484153748,4040
@@ -8689,7 +8659,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Liaoning,K. pneumoniae,Cefazolin,Beta-lactams,6987,40.188923478126526,2808,8.315443247556686,581,51.49563550949097,3598
 2022,Liaoning,K. pneumoniae,Nitrofurantoin,Other,2633,34.599316120147705,911,45.08165717124939,1187,20.319028198719025,535
 2022,Liaoning,K. pneumoniae,Ampicillin,Beta-lactams,5763,94.11764740943909,5424,4.945341125130653,285,0.937011931091547,54
-2022,Liaoning,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Liaoning,P. aeruginosa,Polymyxin B,Other,1017,0.9832841344177724,10,0,0,99.01671409606934,1007
 2022,Liaoning,P. aeruginosa,Amikacin,Other,7806,4.394055902957916,343,1.2298231944441795,96,94.37612295150755,7367
 2022,Liaoning,P. aeruginosa,Tobramycin,Other,6557,9.303034842014313,610,1.4945859089493752,98,89.20238018035889,5849
@@ -9111,7 +9080,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Zhejiang,E. coli,Cefuroxime,Beta-lactams,22868,45.60084044933319,10428,3.126639872789383,715,51.272523403167725,11725
 2022,Zhejiang,E. coli,Cefazolin,Beta-lactams,4749,56.81195855140686,2698,20.277953147888184,963,22.910086810588837,1088
 2022,Zhejiang,E. coli,Ampicillin,Beta-lactams,31308,78.18129658699036,24477,2.2486265748739243,704,19.57007795572281,6127
-2022,Zhejiang,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Zhejiang,K. pneumoniae,Tigecycline,Tetracyclines,28000,2.1785713732242584,610,3.16428579390049,886,94.6571409702301,26504
 2022,Zhejiang,K. pneumoniae,Amikacin,Other,36813,5.9218209236860275,2180,0.18471735529601577,68,93.89346241950987,34565
 2022,Zhejiang,K. pneumoniae,Ertapenem,Beta-lactams,30701,8.752157539129257,2687,0.2508061705157161,77,90.99703431129456,27937
@@ -9134,7 +9102,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Zhejiang,K. pneumoniae,Cefazolin,Beta-lactams,5054,25.44519305229187,1286,22.734467685222626,1149,51.820337772369385,2619
 2022,Zhejiang,K. pneumoniae,Nitrofurantoin,Other,5824,33.91140103340149,1975,50.82417726516723,2960,15.264423191547394,889
 2022,Zhejiang,K. pneumoniae,Ampicillin,Beta-lactams,6410,86.08424067497253,5518,12.028080970048904,771,1.8876755610108376,121
-2022,Zhejiang,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Zhejiang,P. aeruginosa,Polymyxin B,Other,2103,2.85306703299284,60,0,0,97.14693427085876,2043
 2022,Zhejiang,P. aeruginosa,Amikacin,Other,19626,3.11321709305048,611,1.2789157219231129,251,95.60786485671996,18764
 2022,Zhejiang,P. aeruginosa,Tobramycin,Other,17382,4.711770638823509,819,0.9722701273858548,169,94.31595802307127,16394
@@ -9177,7 +9144,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Anhui,S. aureus,Oxacillin,Beta-lactams,12047,38.94745707511902,4692,0,0,61.05254292488098,7355
 2022,Anhui,S. aureus,Erythromycin,Macrolides,12168,52.98323631286621,6447,1.1669954285025597,142,45.849770307540894,5579
 2022,Anhui,S. aureus,Penicillin G,Beta-lactams,11689,93.17306876182556,10891,0,0,6.8269312381744385,798
-2022,Anhui,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2022,Anhui,E. coli,Tigecycline,Tetracyclines,16430,0.1460742554627359,24,0.3043213626369834,50,99.54960346221924,16356
 2022,Anhui,E. coli,Polymyxin B,Other,734,0.817438680678606,6,0,0,99.18256402015686,728
 2022,Anhui,E. coli,Ertapenem,Beta-lactams,24651,1.26972533762455,313,0.27585087809711695,68,98.45442175865172,24270
@@ -10423,7 +10389,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tibet,S. aureus,Oxacillin,Beta-lactams,571,43.78283619880676,250,0,0,56.21716380119324,321
 2022,Tibet,S. aureus,Erythromycin,Macrolides,570,55.43859601020813,316,2.982456050813198,17,41.57894849777222,237
 2022,Tibet,S. aureus,Penicillin G,Beta-lactams,573,95.9860384464264,550,0,0,4.013961553573608,23
-2022,Tibet,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2022,Tibet,E. coli,Cefotetan,Beta-lactams,67,0,0,0,0,100,67
 2022,Tibet,E. coli,Meropenem,Beta-lactams,672,0,0,0,0,100,672
 2022,Tibet,E. coli,Tigecycline,Tetracyclines,643,0.155520997941494,1,0,0,99.84447956085204,642
@@ -10446,7 +10411,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tibet,E. coli,Ceftriaxone,Beta-lactams,813,62.36162185668945,507,0.12300122762098908,1,37.51537501811981,305
 2022,Tibet,E. coli,Ampicillin,Beta-lactams,546,83.88278484344482,458,1.8315019086003304,10,14.28571492433548,78
 2022,Tibet,E. coli,Cefazolin,Beta-lactams,400,69.24999952316284,277,25.749999284744263,103,5.000000074505806,20
-2022,Tibet,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Tibet,K. pneumoniae,Amikacin,Other,447,0,0,0,0,100,447
 2022,Tibet,K. pneumoniae,Cefotetan,Beta-lactams,28,0,0,0,0,100,28
 2022,Tibet,K. pneumoniae,Tigecycline,Tetracyclines,257,0,0,0,0,100,257
@@ -10469,7 +10433,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tibet,K. pneumoniae,Ceftriaxone,Beta-lactams,333,38.73873949050903,129,0,0,61.26126050949097,204
 2022,Tibet,K. pneumoniae,Cefazolin,Beta-lactams,209,43.062201142311096,90,41.62679314613342,87,15.311004221439362,32
 2022,Tibet,K. pneumoniae,Ampicillin,Beta-lactams,241,87.55186796188354,211,11.20331957936287,27,1.244813296943903,3
-2022,Tibet,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Tibet,P. aeruginosa,Tobramycin,Other,98,2.0408162847161293,2,0,0,97.95918464660645,96
 2022,Tibet,P. aeruginosa,Gentamicin,Other,102,2.9411764815449715,3,0,0,97.0588207244873,99
 2022,Tibet,P. aeruginosa,Amikacin,Other,128,2.34375,3,0.78125,1,96.875,124
@@ -10481,7 +10444,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tibet,P. aeruginosa,Cefepime,Beta-lactams,137,4.3795619159936905,6,13.1386861205101,18,82.48175382614136,113
 2022,Tibet,P. aeruginosa,Aztreonam,Beta-lactams,29,37.93103396892547,11,10.34482792019844,3,51.724135875701904,15
 2022,Tibet,P. aeruginosa,Piperacillin,Beta-lactams,26,65.38461446762085,17,7.6923079788684845,2,26.92307829856873,7
-2022,Tibet,P. aeruginosa,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Tibet,A. baumannii,Tigecycline,Tetracyclines,112,0,0,0,0,100,112
 2022,Tibet,A. baumannii,Minocycline,Tetracyclines,128,0.78125,1,4.6875,6,94.53125,121
 2022,Tibet,A. baumannii,Gentamicin,Other,120,29.16666567325592,35,3.333333507180214,4,67.5000011920929,81
@@ -10496,7 +10458,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2022,Tibet,A. baumannii,Aztreonam,Beta-lactams,31,45.16128897666931,14,22.580644488334656,7,32.258063554763794,10
 2022,Tibet,A. baumannii,Cefotaxime,Beta-lactams,110,33.636364340782166,37,43.63636374473572,48,22.727273404598236,25
 2022,Tibet,A. baumannii,Ceftriaxone,Beta-lactams,84,44.04761791229248,37,40.47619104385376,34,15.47619104385376,13
-2022,Tibet,A. baumannii,Polymyxin B,Other,0,0,0,0,0,0,0
 2022,Shaanxi,S. aureus,Linezolid,Other,10404,0,0,0,0,100,10404
 2022,Shaanxi,S. aureus,Vancomycin,Other,10124,0,0,0,0,100,10124
 2022,Shaanxi,S. aureus,Teicoplanin,Other,5986,0,0,0,0,100,5986
@@ -11425,7 +11386,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Liaoning,E. coli,Ciprofloxacin,Fluoroquinolones,12838,67.61956810951233,8681,2.4692319333553314,317,29.91120219230652,3840
 2023,Liaoning,E. coli,Cefazolin,Beta-lactams,5566,70.57132720947266,3928,7.078692317008972,394,22.34998196363449,1244
 2023,Liaoning,E. coli,Ampicillin,Beta-lactams,15877,84.26654934883118,13379,1.5809031203389168,251,14.15254771709442,2247
-2023,Liaoning,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Liaoning,K. pneumoniae,Amikacin,Other,17850,4.873949661850929,870,0.21848739124834535,39,94.90756392478944,16941
 2023,Liaoning,K. pneumoniae,Ertapenem,Beta-lactams,5289,8.432596176862717,446,0.699565140530467,37,90.8678412437439,4806
 2023,Liaoning,K. pneumoniae,Tigecycline,Tetracyclines,4637,1.8977787345647812,88,9.661418944597244,448,88.44079971313477,4101
@@ -11448,7 +11408,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Liaoning,K. pneumoniae,Cefazolin,Beta-lactams,9230,39.52329456806183,3648,8.72156023979187,805,51.75514817237854,4777
 2023,Liaoning,K. pneumoniae,Nitrofurantoin,Other,2943,27.522936463356015,810,48.62385392189026,1431,23.853211104869843,702
 2023,Liaoning,K. pneumoniae,Ampicillin,Beta-lactams,7017,90.95054864883424,6382,7.424825429916382,521,1.6246259212493896,114
-2023,Liaoning,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Liaoning,P. aeruginosa,Polymyxin B,Other,908,2.2026430815458298,20,0,0,97.79735803604126,888
 2023,Liaoning,P. aeruginosa,Amikacin,Other,7940,4.962216690182686,394,1.3350126333534718,106,93.70276927947998,7440
 2023,Liaoning,P. aeruginosa,Tobramycin,Other,7027,9.292727708816528,653,1.650775596499443,116,89.05649781227112,6258
@@ -11870,7 +11829,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Zhejiang,E. coli,Cefuroxime,Beta-lactams,30471,47.19569385051727,14381,3.1669456511735916,965,49.637359380722046,15125
 2023,Zhejiang,E. coli,Cefazolin,Beta-lactams,6439,58.9377224445343,3795,18.760676681995392,1208,22.301599383354187,1436
 2023,Zhejiang,E. coli,Ampicillin,Beta-lactams,34490,79.89562153816223,27556,2.4035952985286713,829,17.700782418251038,6105
-2023,Zhejiang,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Zhejiang,K. pneumoniae,Tigecycline,Tetracyclines,32894,1.942603476345539,639,2.6144586503505707,860,95.44293880462646,31395
 2023,Zhejiang,K. pneumoniae,Amikacin,Other,44811,6.460466980934143,2895,0.1316640991717577,59,93.40786933898926,41857
 2023,Zhejiang,K. pneumoniae,Ertapenem,Beta-lactams,40766,10.724623501300812,4372,0.29436293989419937,120,88.98101449012756,36274
@@ -11893,7 +11851,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Zhejiang,K. pneumoniae,Cefazolin,Beta-lactams,6375,29.5686274766922,1885,22.19607830047607,1415,48.235294222831726,3075
 2023,Zhejiang,K. pneumoniae,Nitrofurantoin,Other,4542,34.61030423641205,1572,48.65697920322418,2210,16.73271656036377,760
 2023,Zhejiang,K. pneumoniae,Ampicillin,Beta-lactams,5359,88.91584277153015,4765,9.759283810853958,523,1.3248740695416927,71
-2023,Zhejiang,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Zhejiang,P. aeruginosa,Amikacin,Other,22190,2.1946823224425316,487,1.0860747657716274,241,96.71924114227296,21462
 2023,Zhejiang,P. aeruginosa,Tobramycin,Other,19796,3.899777680635452,772,0.9698929265141488,192,95.13033032417296,18832
 2023,Zhejiang,P. aeruginosa,Polymyxin B,Other,2232,5.017921328544617,112,0,0,94.98208165168762,2120
@@ -13182,7 +13139,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Tibet,S. aureus,Oxacillin,Beta-lactams,615,42.92683005332947,264,0,0,57.07316994667053,351
 2023,Tibet,S. aureus,Erythromycin,Macrolides,613,50.57096481323242,310,0.9787928313016891,6,48.45024347305298,297
 2023,Tibet,S. aureus,Penicillin G,Beta-lactams,617,97.24473357200624,600,0,0,2.755267359316349,17
-2023,Tibet,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2023,Tibet,E. coli,Tigecycline,Tetracyclines,584,0,0,0,0,100,584
 2023,Tibet,E. coli,Imipenem,Beta-lactams,1119,0.17873101169243455,2,0.08936550584621727,1,99.73190426826476,1116
 2023,Tibet,E. coli,Meropenem,Beta-lactams,669,0,0,0.2989536616951227,2,99.701046943664565,667
@@ -13205,7 +13161,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Tibet,E. coli,Cefuroxime,Beta-lactams,175,57.14285969734192,100,2.857142873108387,5,40.00000059604645,70
 2023,Tibet,E. coli,Ampicillin,Beta-lactams,523,84.51243042945862,442,1.529636699706316,8,13.957935571670532,73
 2023,Tibet,E. coli,Cefazolin,Beta-lactams,131,77.09923386573792,101,17.557251453399658,23,5.343511328101158,7
-2023,Tibet,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Tibet,K. pneumoniae,Cefotetan,Beta-lactams,24,0,0,0,0,100,24
 2023,Tibet,K. pneumoniae,Tigecycline,Tetracyclines,231,0,0,0,0,100,231
 2023,Tibet,K. pneumoniae,Amikacin,Other,458,1.965065486729145,9,0,0,98.03493618965148,449
@@ -13228,7 +13183,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Tibet,K. pneumoniae,Nitrofurantoin,Other,23,8.695652335882187,2,43.478259444236755,10,47.826087474823,11
 2023,Tibet,K. pneumoniae,Cefazolin,Beta-lactams,33,51.51515007019043,17,30.30303120613098,10,18.18181872367859,6
 2023,Tibet,K. pneumoniae,Ampicillin,Beta-lactams,225,87.99999952316284,198,10.66666692495346,24,1.3333333656191826,3
-2023,Tibet,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Tibet,P. aeruginosa,Tobramycin,Other,108,2.777777798473835,3,0.9259259328246116,1,96.29629850387572,104
 2023,Tibet,P. aeruginosa,Amikacin,Other,142,3.5211268812417984,5,2.11267601698637,3,94.36619877815248,134
 2023,Tibet,P. aeruginosa,Gentamicin,Other,117,4.273504391312599,5,1.7094017937779429,2,94.017094373703,110
@@ -13240,7 +13194,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Tibet,P. aeruginosa,Ceftazidime,Beta-lactams,153,13.725490868091583,21,4.575163498520851,7,81.69934749603271,125
 2023,Tibet,P. aeruginosa,Piperacillin,Beta-lactams,33,21.212121844291687,7,12.121212482452393,4,66.66666865348816,22
 2023,Tibet,P. aeruginosa,Aztreonam,Beta-lactams,37,29.729729890823364,11,18.918919563293457,7,51.35135054588318,19
-2023,Tibet,P. aeruginosa,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Tibet,A. baumannii,Tigecycline,Tetracyclines,175,1.1428571306169033,2,0.5714285653084517,1,98.28571677207948,172
 2023,Tibet,A. baumannii,Minocycline,Tetracyclines,169,0.5917159840464592,1,4.1420117020606995,7,95.2662706375122,161
 2023,Tibet,A. baumannii,Amikacin,Other,155,45.16128897666931,70,1.2903225608170033,2,53.54838967323303,83
@@ -13255,7 +13208,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2023,Tibet,A. baumannii,Cefotaxime,Beta-lactams,155,47.74193465709686,74,29.032257199287415,45,23.225806653499603,36
 2023,Tibet,A. baumannii,Aztreonam,Beta-lactams,54,68.5185194015503,37,20.370370149612427,11,11.11111119389534,6
 2023,Tibet,A. baumannii,Ceftriaxone,Beta-lactams,123,64.2276406288147,79,26.829269528388977,33,8.943089097738266,11
-2023,Tibet,A. baumannii,Polymyxin B,Other,0,0,0,0,0,0,0
 2023,Shaanxi,S. aureus,Linezolid,Other,12012,0,0,0,0,100,12012
 2023,Shaanxi,S. aureus,Vancomycin,Other,12027,0,0,0,0,100,12027
 2023,Shaanxi,S. aureus,Teicoplanin,Other,6620,0,0,0,0,100,6620
@@ -14056,7 +14008,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2024,Shanxi,A. baumannii,Ceftazidime,Beta-lactams,9107,52.75062918663025,4804,2.174151688814163,198,45.07521688938141,4105
 2024,Shanxi,A. baumannii,Cefotaxime,Beta-lactams,1940,57.57731795310974,1117,21.64948433637619,420,20.77319622039795,403
 2024,Shanxi,A. baumannii,Ceftriaxone,Beta-lactams,3987,51.04088187217712,2035,32.9821914434433,1315,15.976925194263458,637
-2024,Shanxi,A. baumannii,Aztreonam,Beta-lactams,0,0,0,0,0,0,0
 2024,Inner Mongolia,S. aureus,Linezolid,Other,7168,0,0,0,0,100,7168
 2024,Inner Mongolia,S. aureus,Vancomycin,Other,6954,0,0,0,0,100,6954
 2024,Inner Mongolia,S. aureus,Teicoplanin,Other,2547,0,0,0,0,100,2547
@@ -15941,7 +15892,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2024,Tibet,S. aureus,Cefoxitin,Beta-lactams,380,46.84210419654846,178,0,0,53.15789580345154,202
 2024,Tibet,S. aureus,Erythromycin,Macrolides,842,51.42517685890198,433,1.425178162753582,12,47.149643301963806,397
 2024,Tibet,S. aureus,Penicillin G,Beta-lactams,849,95.52414417266846,811,0,0,4.475853964686394,38
-2024,Tibet,S. aureus,Chloramphenicol,Phenicols,0,0,0,0,0,0,0
 2024,Tibet,E. coli,Tigecycline,Tetracyclines,807,0,0,0,0,100,807
 2024,Tibet,E. coli,Ertapenem,Beta-lactams,1189,0.1682085799984634,2,0,0,99.83178973197936,1187
 2024,Tibet,E. coli,Imipenem,Beta-lactams,1768,0.05656108842231333,1,0.22624435368925333,4,99.7171938419342,1763
@@ -15961,10 +15911,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2024,Tibet,E. coli,Cefuroxime,Beta-lactams,283,55.12367486953735,156,1.7667844891548157,5,43.10953915119171,122
 2024,Tibet,E. coli,Ampicillin,Beta-lactams,762,82.67716765403748,630,1.1811023578047752,9,16.141732037067413,123
 2024,Tibet,E. coli,Cefazolin,Beta-lactams,154,78.57142686843872,121,12.337662279605864,19,9.090909361839294,14
-2024,Tibet,E. coli,Tobramycin,Other,0,0,0,0,0,0,0
-2024,Tibet,E. coli,Cefotetan,Beta-lactams,0,0,0,0,0,0,0
-2024,Tibet,E. coli,Nitrofurantoin,Other,0,0,0,0,0,0,0
-2024,Tibet,E. coli,Polymyxin B,Other,0,0,0,0,0,0,0
 2024,Tibet,K. pneumoniae,Tigecycline,Tetracyclines,365,0,0,0.2739726100116968,1,99.72602725028992,364
 2024,Tibet,K. pneumoniae,Amikacin,Other,439,1.8223235383629801,8,0.45558088459074497,2,97.72209525108336,429
 2024,Tibet,K. pneumoniae,Meropenem,Beta-lactams,482,2.282157726585865,11,0.20746889058500528,1,97.51037359237672,470
@@ -15984,10 +15930,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2024,Tibet,K. pneumoniae,Cefuroxime,Beta-lactams,77,51.948052644729614,40,2.5974025949835777,2,45.45454680919647,35
 2024,Tibet,K. pneumoniae,Cefazolin,Beta-lactams,37,51.35135054588318,19,10.810811072587969,4,37.837839126586914,14
 2024,Tibet,K. pneumoniae,Ampicillin,Beta-lactams,242,86.77685856819153,210,9.504131972789764,23,3.7190083414316177,9
-2024,Tibet,K. pneumoniae,Tobramycin,Other,0,0,0,0,0,0,0
-2024,Tibet,K. pneumoniae,Cefotetan,Beta-lactams,0,0,0,0,0,0,0
-2024,Tibet,K. pneumoniae,Nitrofurantoin,Other,0,0,0,0,0,0,0
-2024,Tibet,K. pneumoniae,Polymyxin B,Other,0,0,0,0,0,0,0
 2024,Tibet,P. aeruginosa,Gentamicin,Other,122,0.8196720853447914,1,0.8196720853447914,1,98.36065769195557,120
 2024,Tibet,P. aeruginosa,Amikacin,Other,157,2.547770738601685,4,1.2738853693008425,2,96.17834687232973,151
 2024,Tibet,P. aeruginosa,Ciprofloxacin,Fluoroquinolones,183,3.82513664662838,7,1.092896144837141,2,95.08196711540222,174
@@ -15999,7 +15941,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2024,Tibet,P. aeruginosa,Piperacillin,Beta-lactams,44,13.636364042758942,6,2.2727273404598236,1,84.09090638160706,37
 2024,Tibet,P. aeruginosa,Cefepime,Beta-lactams,188,3.723404183983803,7,14.361701905727386,27,81.91489577293396,154
 2024,Tibet,P. aeruginosa,Aztreonam,Beta-lactams,45,33.33333432674408,15,4.444444552063942,2,62.22222447395325,28
-2024,Tibet,P. aeruginosa,Polymyxin B,Other,0,0,0,0,0,0,0
 2024,Tibet,A. baumannii,Minocycline,Tetracyclines,201,0,0,1.4925372786819937,3,98.50746393203735,198
 2024,Tibet,A. baumannii,Tigecycline,Tetracyclines,211,1.421800907701254,3,4.739336669445038,10,93.83886456489564,198
 2024,Tibet,A. baumannii,Gentamicin,Other,224,33.48214328289032,75,3.125,7,63.39285969734192,142
@@ -16014,7 +15955,6 @@ year,province,bacteria_species,antibiotic,antibiotic_class,total_n_strains,resis
 2024,Tibet,A. baumannii,Cefotaxime,Beta-lactams,213,46.47887349128723,99,28.169015049934387,60,25.35211145877838,54
 2024,Tibet,A. baumannii,Aztreonam,Beta-lactams,73,57.53424763679504,42,23.2876718044281,17,19.178082048892975,14
 2024,Tibet,A. baumannii,Ceftriaxone,Beta-lactams,167,61.676645278930664,103,22.15568870306015,37,16.167664527893066,27
-2024,Tibet,A. baumannii,Polymyxin B,Other,0,0,0,0,0,0,0
 2024,Shaanxi,S. aureus,Linezolid,Other,15881,0,0,0,0,100,15881
 2024,Shaanxi,S. aureus,Vancomycin,Other,15623,0,0,0,0,100,15623
 2024,Shaanxi,S. aureus,Teicoplanin,Other,8261,0,0,0,0,100,8261

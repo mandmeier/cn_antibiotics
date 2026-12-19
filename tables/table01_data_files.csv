@@ -1,6 +1,6 @@
 folder,file,grain,n_rows,n_provinces,purpose
 primary,env_province.csv,province-median (sample type × province × antibiotic),1672,31,Median environmental concentration for province-level joins with CARSS
-primary,resistance_province.csv,province-year (year × province × species × antibiotic),16461,31,Cleaned CARSS clinical resistance panel (31 provinces; 2019–2024)
+primary,resistance_province.csv,province-year (year × province × species × antibiotic),16401,31,Cleaned CARSS clinical resistance panel (31 provinces; 2019–2024)
 primary,yearbook_province.csv,province-year (year × province × metric),1302,31,24 One Health yearbook covariates (pop/urban 2015–2024; others 2024 vintage)
 supporting,env_records.csv,measurement (province-oriented),5409,31,Harmonized env concentrations after QC; feeds env_province
 supporting,env_site_records.csv,measurement (site-oriented),5693,31,"Same harmonization with location, season, lon, lat retained"

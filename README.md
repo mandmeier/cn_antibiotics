@@ -101,7 +101,7 @@ CSV writers use `write_csv_reproducible()` so unchanged tables stay byte-identic
 | File | Description |
 |------|-------------|
 | `env_province.csv` | Median concentration per sample type × province × antibiotic |
-| `resistance_province.csv` | Cleaned CARSS (31 provinces; combo drugs dropped except TMP-SMX) |
+| `resistance_province.csv` | Cleaned CARSS (31 provinces; combo drugs dropped except TMP-SMX; cells with zero isolates tested dropped) |
 | `yearbook_province.csv` | 24 One Health covariates with `year` (livestock, wastewater, hospitals, GDP, urbanization, environment); population and urban share cover 2015–2024, other metrics are the 2024 vintage |
 
 Join on English `province` (and `antibiotic` for env × CARSS; optionally `year` for yearbook × CARSS).

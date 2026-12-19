@@ -175,8 +175,8 @@ schema_resistance_province <- bind_rows(
   ),
   codebook_row(
     "resistance_province", "total_n_strains",
-    "Number of isolates tested for this province-year-bug-drug cell.",
-    "integer", "non-negative integer", "strains", NA_BLANK
+    "Number of isolates tested for this province-year-bug-drug cell. Cells with zero isolates tested are omitted from the curated table.",
+    "integer", "positive integer", "strains", NA_NONE
   ),
   codebook_row(
     "resistance_province", "resistant_percent",

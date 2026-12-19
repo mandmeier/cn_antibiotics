@@ -45,6 +45,14 @@ resistance_clean <- resistance %>%
     .after = antibiotic
   )
 
+# A resistance percent is undefined when no isolates were tested.
+# In this extract those cells are stored as zeros for the isolate count
+# and for the resistant, intermediate, and susceptible results.
+n_before_zero_drop <- nrow(resistance_clean)
+resistance_clean <- resistance_clean %>%
+  filter(!is.na(total_n_strains), total_n_strains > 0)
+n_removed_zero_n <- n_before_zero_drop - nrow(resistance_clean)
+
 n_removed_province <- sum(!resistance$province %in% CARSS_PROVINCES)
 n_removed_combo <- sum(
   resistance$province %in% CARSS_PROVINCES &
@@ -53,8 +61,13 @@ n_removed_combo <- sum(
 message(
   "Resistance rows: ", n_before, " -> ", nrow(resistance_clean),
   " (removed ", n_removed_province, " non-provincial; ",
-  n_removed_combo, " combo/multiple antibiotic)"
+  n_removed_combo, " combo/multiple antibiotic; ",
+  n_removed_zero_n, " zero-isolate cells)"
 )
+
+if (any(resistance_clean$total_n_strains <= 0, na.rm = TRUE)) {
+  stop("resistance_province still contains cells with zero isolates tested.")
+}
 
 dir.create("data/output/primary", showWarnings = FALSE, recursive = TRUE)
 write_csv_reproducible(resistance_clean, "data/output/primary/resistance_province.csv")
