@@ -154,11 +154,11 @@ Rscript R/qa/build_antibiotic_group_lookup.R
 ## Code availability
 
 Source: https://github.com/mandmeier/cn_antibiotics (MIT).  
-Archived release: https://doi.org/10.5281/zenodo.22807986 (concept DOI; current GitHub tag `v1.1.1`).
+Archived release: https://doi.org/10.5281/zenodo.22807985 (concept DOI). Current version (`v1.1.1`): https://doi.org/10.5281/zenodo.25431067.
 
 Paste-ready Code availability blurb:
 
-> Custom R code to clean the inputs, build the curated tables, and produce manuscript figures and tables is available at https://github.com/mandmeier/cn_antibiotics (MIT) and archived on Zenodo (https://doi.org/10.5281/zenodo.22807986). Reproduce with `renv::restore()`, then `Rscript run_pipeline.R` and `Rscript run_figures.R` as described in the repository README.
+> Custom R code to clean the inputs, build the curated tables, and produce manuscript figures and tables is available at https://github.com/mandmeier/cn_antibiotics (MIT) and archived on Zenodo (https://doi.org/10.5281/zenodo.22807985). Reproduce with `renv::restore()`, then `Rscript run_pipeline.R` and `Rscript run_figures.R` as described in the repository README.
 
 ## Data availability
 
@@ -167,7 +167,7 @@ Curated tables for Zenodo are staged by `R/08_stage_deposit.R` into `deposit/cn_
 | Resource | License | Identifier |
 |---|---|---|
 | Curated data (Zenodo record) | CC BY 4.0 (curation layer) | https://doi.org/10.5281/zenodo.22807174 (concept; latest version) |
-| R code / pipeline (GitHub → Zenodo archive) | MIT | https://doi.org/10.5281/zenodo.22807986 |
+| R code / pipeline (GitHub → Zenodo archive) | MIT | https://doi.org/10.5281/zenodo.22807985 |
 | GitHub repository | MIT (code); upstream raw inputs under their own terms | https://github.com/mandmeier/cn_antibiotics |
 
 **Upstream (always cite when reusing derived rows):** Zhang et al. 2022 Figshare https://doi.org/10.6084/m9.figshare.19692241.v1 ; CARSS (https://www.carss.cn/) ; NBS / China Statistical Yearbook (https://www.stats.gov.cn/) ; SimpleMaps https://simplemaps.com (CC BY 4.0) for the GitHub shapefile.
@@ -176,4 +176,4 @@ Curated tables for Zenodo are staged by `R/08_stage_deposit.R` into `deposit/cn_
 
 Paste-ready Data Availability blurb:
 
-> The curated datasets are available on Zenodo under CC BY 4.0 for our harmonization layer (https://doi.org/10.5281/zenodo.22807174; files restricted during review). Environmental occurrence rows derived from Zhang et al. must also cite their Figshare dataset (https://doi.org/10.6084/m9.figshare.19692241.v1) and Data Descriptor (https://doi.org/10.1038/s41597-022-01384-5). Resistance and yearbook covariates are derived from CARSS and NBS China Statistical Yearbook products respectively; originals are not redistributed in the deposit. The R pipeline is archived at https://doi.org/10.5281/zenodo.22807986 (source https://github.com/mandmeier/cn_antibiotics).
+> The curated datasets are available on Zenodo under CC BY 4.0 for our harmonization layer (https://doi.org/10.5281/zenodo.22807174; files restricted during review). Environmental occurrence rows derived from Zhang et al. must also cite their Figshare dataset (https://doi.org/10.6084/m9.figshare.19692241.v1) and Data Descriptor (https://doi.org/10.1038/s41597-022-01384-5). Resistance and yearbook covariates are derived from CARSS and NBS China Statistical Yearbook products respectively; originals are not redistributed in the deposit. The R pipeline is archived at https://doi.org/10.5281/zenodo.22807985 (source https://github.com/mandmeier/cn_antibiotics).

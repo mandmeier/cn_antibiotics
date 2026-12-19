@@ -26,7 +26,7 @@ keywords:
   - CARSS
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.22807986"
+    value: "10.5281/zenodo.22807985"
     description: "Software concept DOI (Zenodo archive of GitHub releases; current tag v1.1.1)"
   - type: doi
     value: "10.5281/zenodo.22807174"

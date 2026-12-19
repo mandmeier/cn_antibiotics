@@ -4,7 +4,7 @@ Harmonized environmental antibiotic concentrations (China), CARSS clinical resis
 
 **License (this curated package):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The CC BY 4.0 grant covers **our harmonization, cleaning, derived tables, codebook, and join keys**. It does **not** replace the licenses or terms of upstream sources.
 
-**Software / pipeline:** https://github.com/mandmeier/cn_antibiotics (MIT). Software DOI: https://doi.org/10.5281/zenodo.22807986 (concept).
+**Software / pipeline:** https://github.com/mandmeier/cn_antibiotics (MIT). Software DOI: https://doi.org/10.5281/zenodo.22807985 (concept).
 
 **Data DOI (concept; all versions):** https://doi.org/10.5281/zenodo.22807174 (resolves to the latest Zenodo version; files restricted until acceptance). Do not hard-code a version DOI in this file — it would go stale on the next upload.
 
@@ -78,7 +78,7 @@ This Zenodo package contains **derived / curated tables only**. We do **not** re
 ### How to cite
 
 1. **This curated deposit** — https://doi.org/10.5281/zenodo.22807174  
-2. **The R pipeline** — https://doi.org/10.5281/zenodo.22807986  
+2. **The R pipeline** — https://doi.org/10.5281/zenodo.22807985  
 3. **Zhang et al. 2022 Figshare** (and/or the *Scientific Data* article) for environmental occurrence rows derived from their compilation  
 4. **CARSS** and **NBS** as appropriate for resistance and yearbook-derived covariates  
 5. **SimpleMaps** (https://simplemaps.com) if you use the GitHub shapefile or maps built from it  
